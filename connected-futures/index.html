@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preference-Informed Decision Tool — Connected Futures Choices</title>
+  <meta name="description" content="A transparent decision tool that helps schools and youth services select acceptable, feasible and equitable youth mental health supports (RAP, YAM, BRAVE) using national preference evidence.">
+  <link rel="stylesheet" href="assets/css/gov.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2300698f'/%3E%3Cpath d='M50 78V50M50 50L30 30M50 50l20-20' stroke='%23fff' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-crest" href="index.html">
+      <svg class="crest-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M50 80V50 M50 50 L30 28 M50 50 L70 28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>
+        <span class="site-title">Connected Futures Choices</span>
+        <span class="site-subtitle">Preference-Informed Decision Tool · MRFF Million Minds research project</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="tool.html">Use the tool</a></li>
+      <li><a href="methods.html">Methods and data</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <h1>Choose youth mental health supports that will actually be used</h1>
+    <p class="lede">A transparent, auditable tool that helps schools and youth services select among clinically suitable supports — RAP, YAM and BRAVE — using evidence about what young people, families and staff will accept under real constraints.</p>
+    <p><a class="btn" href="tool.html">Start a site decision run</a></p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <div class="container">
+
+    <div class="page-alert page-alert--warning" role="note">
+      <h2>Demonstration version</h2>
+      <p>This build runs on <strong>illustrative demonstration coefficients</strong>, not estimates from the national discrete choice experiment. It exists so the calculation pathway, exclusion logic, uncertainty display and audit report can be reviewed and tested. Do not use it to make a real program decision. Registered national estimates replace the configuration file after Work Package 2.</p>
+    </div>
+
+    <h2>Why this tool exists</h2>
+    <p>Program selection in schools is often based on efficacy evidence alone. Efficacy is necessary but not sufficient: a program that conflicts with adolescents' privacy expectations, requires parent participation some families cannot provide, occupies timetable space a school cannot release, or depends on referral capacity that does not exist will not achieve population benefit even when its content is evidence-based.</p>
+    <p>This tool answers one commissioning question: <strong>which clinically suitable support and implementation arrangement should be offered in a given local setting</strong> so that adolescents will commence and complete it, families will accept it, and delivery organisations can sustain it?</p>
+
+    <h2>How the four layers work</h2>
+    <div class="card-grid card-grid--4">
+      <div class="card">
+        <span class="layer-label">Layer 1</span>
+        <h3>Feasibility screen</h3>
+        <p>Removes options that fail age, clinical-purpose, training, timetable, workforce, safeguarding, referral, digital-access, legal or fidelity requirements. Every exclusion is shown with its reason.</p>
+      </div>
+      <div class="card">
+        <span class="layer-label">Layer 2</span>
+        <h3>National preferences</h3>
+        <p>Predicts adolescent, parent and implementer choices from the national choice models, with uncertainty ranges rather than a single unexplained number.</p>
+      </div>
+      <div class="card">
+        <span class="layer-label">Layer 3</span>
+        <h3>Local pulse</h3>
+        <p>Updates national predictions with a brief local preference pulse using hierarchical shrinkage. Small local samples can shift, but never replace, the national estimates.</p>
+      </div>
+      <div class="card">
+        <span class="layer-label">Layer 4</span>
+        <h3>Cost and equity</h3>
+        <p>Applies audited costs and bounded equity weights, then presents ranked, explained options. A cheaper package cannot outrank an accessible one solely because a site has fewer resources.</p>
+      </div>
+    </div>
+
+    <h2>What the tool will never do</h2>
+    <ul>
+      <li>It will not issue an unexplained recommendation or replace professional, youth or family judgement. The three highest-ranked packages go to an authorised local decision group; youth and parent representatives vote, and overrides require a written rationale.</li>
+      <li>It does not compare the clinical efficacy of RAP, YAM and BRAVE and does not treat them as substitutes. Preference ranking occurs only among feasible delivery packages serving the same clinical purpose.</li>
+      <li>It never trades away mandatory conditions. Same-day response to imminent risk, mandatory reporting and minimum fidelity are hard constraints, not preference levels. Self-help is never presented as a substitute for urgent or specialist care.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>For sites in the implementation laboratories</h3>
+      <p>Each run produces a downloadable decision report recording every input, exclusion reason, prediction, uncertainty range and weight — the audit record that accompanies the registered prediction file signed before delivery.</p>
+      <p><a class="btn btn--secondary" href="methods.html">Read the methods and configuration guide</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Connected Futures Choices</strong> — a proposed MRFF Million Minds Mental Health Research Mission project (GO8415, Stream 2).</p>
+    <p>This is a research demonstration site, not an Australian Government website and not a clinical service. If you or someone you know needs support now, contact <a href="https://www.lifeline.org.au">Lifeline 13 11 14</a> or <a href="https://kidshelpline.com.au">Kids Helpline 1800 55 1800</a>. In an emergency call 000.</p>
+    <p><a href="methods.html#accessibility">Accessibility</a> · <a href="https://github.com/">Source code on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

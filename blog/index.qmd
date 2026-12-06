@@ -1,0 +1,15 @@
+---
+title: "Writing"
+description: "Short pieces on why we choose the way we do: everyday behavioural economics, health decisions, and how preference research works."
+listing:
+  contents: posts
+  type: default
+  sort: "date desc"
+  fields: [date, title, description, reading-time]
+  date-format: "MMMM YYYY"
+  feed: true
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  page-size: 100
+---

@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "tool_name": "Preference-Informed Decision Tool (PIDT)",
+    "project": "Connected Futures Choices — MRFF Million Minds 2026 (GO8415, Stream 2)",
+    "version": "0.1.0-demo",
+    "coefficient_status": "ILLUSTRATIVE DEMONSTRATION VALUES ONLY — not estimates from the national DCE. Replace this file with registered model outputs before any real site decision.",
+    "shrinkage_k": {
+      "adolescent": 400,
+      "parent": 300,
+      "implementer": 150
+    },
+    "equity_weight_max": 0.30
+  },
+
+  "packages": [
+    {
+      "id": "rap_universal",
+      "program": "RAP-A",
+      "label": "RAP-A universal (timetabled)",
+      "description": "11 weekly 40–50 minute coping and resilience sessions in groups of 8–16, delivered by a trained educational or mental health worker, placed in the normal timetable with private decline.",
+      "requirements": {
+        "timetable_weeks": 11,
+        "staff_hours_per_week": 6,
+        "needs_safeguarding_pathway": false,
+        "needs_trained_facilitator": true,
+        "needs_digital_access": false,
+        "needs_parent_program_capacity": false,
+        "clinical_purpose": "universal"
+      },
+      "attributes": {
+        "sessions_burden": "high",
+        "offer_route": "timetabled",
+        "privacy_level": "attendance_only",
+        "parent_involvement": "info_sheet",
+        "named_contact": "check_in",
+        "referral_speed_days": 10
+      },
+      "default_cost_per_100": 21000
+    },
+    {
+      "id": "rap_plus_parent",
+      "program": "RAP-A + RAP-P",
+      "label": "RAP-A with RAP-P parent sessions",
+      "description": "RAP-A as above plus RAP-P: three parent/carer sessions of 2–3 hours. Requires capacity to run a parent program and a joint student–parent opt-in decision.",
+      "requirements": {
+        "timetable_weeks": 11,
+        "staff_hours_per_week": 8,
+        "needs_safeguarding_pathway": false,
+        "needs_trained_facilitator": true,
+        "needs_digital_access": false,
+        "needs_parent_program_capacity": true,
+        "clinical_purpose": "universal"
+      },
+      "attributes": {
+        "sessions_burden": "high",
+        "offer_route": "joint_opt_in",
+        "privacy_level": "summary_shared",
+        "parent_involvement": "parent_sessions",
+        "named_contact": "check_in",
+        "referral_speed_days": 10
+      },
+      "default_cost_per_100": 27000
+    },
+    {
+      "id": "yam_external",
+      "program": "YAM",
+      "label": "YAM with external facilitators",
+      "description": "Five interactive mental-health-awareness and help-seeking sessions over about three weeks, delivered by trained external instructors using discussion and role-play. Delivered only with an approved safeguarding and referral pathway.",
+      "requirements": {
+        "timetable_weeks": 3,
+        "staff_hours_per_week": 4,
+        "needs_safeguarding_pathway": true,
+        "needs_trained_facilitator": false,
+        "needs_digital_access": false,
+        "needs_parent_program_capacity": false,
+        "clinical_purpose": "universal"
+      },
+      "attributes": {
+        "sessions_burden": "low",
+        "offer_route": "opt_in_link",
+        "privacy_level": "youth_chooses",
+        "parent_involvement": "briefing",
+        "named_contact": "follow_up",
+        "referral_speed_days": 5
+      },
+      "default_cost_per_100": 16000
+    },
+    {
+      "id": "yam_school_staff",
+      "program": "YAM",
+      "label": "YAM with school-based trained instructors",
+      "description": "YAM as above but delivered by school-based staff trained as YAM instructors. Higher staff release, lower external cost. Delivered only with an approved safeguarding and referral pathway.",
+      "requirements": {
+        "timetable_weeks": 3,
+        "staff_hours_per_week": 8,
+        "needs_safeguarding_pathway": true,
+        "needs_trained_facilitator": true,
+        "needs_digital_access": false,
+        "needs_parent_program_capacity": false,
+        "clinical_purpose": "universal"
+      },
+      "attributes": {
+        "sessions_burden": "low",
+        "offer_route": "opt_in_link",
+        "privacy_level": "youth_chooses",
+        "parent_involvement": "briefing",
+        "named_contact": "follow_up",
+        "referral_speed_days": 5
+      },
+      "default_cost_per_100": 12000
+    },
+    {
+      "id": "brave_self_guided",
+      "program": "BRAVE Self-Help",
+      "label": "BRAVE Self-Help, private self-registration",
+      "description": "Freely accessible online CBT program for adolescent anxiety, up to 10 sessions of 30–60 minutes. Private self-registration through a secure link; own device at home; technical help only. Offered only where clinically suitable for low-intensity self-help; not crisis care.",
+      "requirements": {
+        "timetable_weeks": 0,
+        "staff_hours_per_week": 1,
+        "needs_safeguarding_pathway": false,
+        "needs_trained_facilitator": false,
+        "needs_digital_access": true,
+        "needs_parent_program_capacity": false,
+        "clinical_purpose": "anxiety_low_intensity"
+      },
+      "attributes": {
+        "sessions_burden": "medium",
+        "offer_route": "private_self_registration",
+        "privacy_level": "completion_only",
+        "parent_involvement": "not_offered",
+        "named_contact": "on_request",
+        "referral_speed_days": 10
+      },
+      "default_cost_per_100": 4000
+    },
+    {
+      "id": "brave_supported",
+      "program": "BRAVE Self-Help",
+      "label": "BRAVE Self-Help with wellbeing check-ins and device support",
+      "description": "BRAVE as above with loaned devices or data support where needed, plus 10-minute access and progress checks after sessions 2 and 6 by a named wellbeing worker. No therapy is provided in the check-in. Offered only where clinically suitable; not crisis care.",
+      "requirements": {
+        "timetable_weeks": 0,
+        "staff_hours_per_week": 3,
+        "needs_safeguarding_pathway": false,
+        "needs_trained_facilitator": false,
+        "needs_digital_access": false,
+        "needs_parent_program_capacity": false,
+        "clinical_purpose": "anxiety_low_intensity"
+      },
+      "attributes": {
+        "sessions_burden": "medium",
+        "offer_route": "wellbeing_registration",
+        "privacy_level": "youth_chooses",
+        "parent_involvement": "separate_offer",
+        "named_contact": "check_in",
+        "referral_speed_days": 10
+      },
+      "default_cost_per_100": 8500
+    }
+  ],
+
+  "coefficients_note": "Utility = sum of attribute part-worths per stakeholder group. Values below are invented for demonstration and calibration testing only. 'se' fields drive the displayed uncertainty range.",
+
+  "coefficients": {
+    "adolescent": {
+      "asc_program": { "value": 0.60, "se": 0.15 },
+      "sessions_burden": { "low": 0.35, "medium": 0.10, "high": -0.45, "se": 0.12 },
+      "offer_route": {
+        "timetabled": 0.15,
+        "opt_in_link": 0.30,
+        "joint_opt_in": -0.20,
+        "private_self_registration": 0.40,
+        "wellbeing_registration": 0.10,
+        "se": 0.10
+      },
+      "privacy_level": {
+        "attendance_only": 0.45,
+        "completion_only": 0.40,
+        "youth_chooses": 0.30,
+        "summary_shared": -0.35,
+        "se": 0.11
+      },
+      "parent_involvement": {
+        "info_sheet": 0.10,
+        "briefing": 0.05,
+        "parent_sessions": -0.25,
+        "not_offered": 0.05,
+        "separate_offer": 0.05,
+        "se": 0.09
+      },
+      "named_contact": { "on_request": 0.00, "check_in": 0.15, "follow_up": 0.20, "se": 0.08 },
+      "referral_speed_per_day_saved": { "value": 0.03, "se": 0.01 }
+    },
+    "parent": {
+      "asc_program": { "value": 0.80, "se": 0.14 },
+      "sessions_burden": { "low": 0.10, "medium": 0.05, "high": 0.05, "se": 0.10 },
+      "offer_route": {
+        "timetabled": 0.20,
+        "opt_in_link": 0.05,
+        "joint_opt_in": 0.35,
+        "private_self_registration": -0.15,
+        "wellbeing_registration": 0.15,
+        "se": 0.10
+      },
+      "privacy_level": {
+        "attendance_only": 0.00,
+        "completion_only": -0.05,
+        "youth_chooses": 0.15,
+        "summary_shared": 0.30,
+        "se": 0.10
+      },
+      "parent_involvement": {
+        "info_sheet": 0.05,
+        "briefing": 0.25,
+        "parent_sessions": 0.15,
+        "not_offered": -0.20,
+        "separate_offer": 0.15,
+        "se": 0.09
+      },
+      "named_contact": { "on_request": 0.00, "check_in": 0.20, "follow_up": 0.30, "se": 0.08 },
+      "referral_speed_per_day_saved": { "value": 0.04, "se": 0.01 }
+    },
+    "implementer": {
+      "asc_program": { "value": 0.50, "se": 0.16 },
+      "sessions_burden": { "low": 0.30, "medium": 0.15, "high": -0.30, "se": 0.12 },
+      "offer_route": {
+        "timetabled": 0.25,
+        "opt_in_link": 0.15,
+        "joint_opt_in": -0.10,
+        "private_self_registration": 0.05,
+        "wellbeing_registration": 0.10,
+        "se": 0.10
+      },
+      "privacy_level": {
+        "attendance_only": 0.15,
+        "completion_only": 0.15,
+        "youth_chooses": 0.10,
+        "summary_shared": 0.05,
+        "se": 0.09
+      },
+      "parent_involvement": {
+        "info_sheet": 0.10,
+        "briefing": 0.10,
+        "parent_sessions": -0.20,
+        "not_offered": 0.00,
+        "separate_offer": 0.05,
+        "se": 0.09
+      },
+      "named_contact": { "on_request": 0.00, "check_in": 0.05, "follow_up": 0.05, "se": 0.07 },
+      "staff_hours_per_week": { "value": -0.06, "se": 0.02 },
+      "referral_speed_per_day_saved": { "value": 0.02, "se": 0.01 }
+    }
+  },
+
+  "commencement_calibration_note": "Predicted commencement within eight weeks is mapped from the adolescent choice probability against the opt-out. Illustrative linear map: commencement = 15 + 75 × P(choose). Replace with the registered calibration before Wave 1.",
+  "commencement_map": { "intercept": 15, "slope": 75 }
+}

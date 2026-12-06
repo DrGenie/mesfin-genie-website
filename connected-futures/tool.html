@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use the tool — Preference-Informed Decision Tool</title>
+  <meta name="description" content="Run a site decision: feasibility screen, national preference predictions, local pulse and cost–equity ranking for RAP, YAM and BRAVE delivery packages.">
+  <link rel="stylesheet" href="assets/css/gov.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2300698f'/%3E%3Cpath d='M50 78V50M50 50L30 30M50 50l20-20' stroke='%23fff' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-crest" href="index.html">
+      <svg class="crest-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M50 80V50 M50 50 L30 28 M50 50 L70 28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>
+        <span class="site-title">Connected Futures Choices</span>
+        <span class="site-subtitle">Preference-Informed Decision Tool · MRFF Million Minds research project</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tool.html" aria-current="page">Use the tool</a></li>
+      <li><a href="methods.html">Methods and data</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="container">
+    <h1>Run a site decision</h1>
+    <p class="no-print">Engine version <strong id="engine-version">…</strong>. Complete the three input steps, then review the ranked results. Nothing you enter leaves your browser — the tool runs entirely on this page and stores nothing.</p>
+
+    <div id="tool-error" class="page-alert page-alert--error" hidden>
+      <h2>The tool could not start</h2>
+      <p id="tool-error-detail"></p>
+    </div>
+
+    <div class="page-alert page-alert--warning no-print" role="note">
+      <p><strong>Demonstration coefficients.</strong> All predictions on this page use illustrative values, not national DCE estimates. Do not use this version for a real program decision.</p>
+    </div>
+
+    <ol class="steps" aria-label="Progress">
+      <li id="marker-step-site">Site profile and constraints</li>
+      <li id="marker-step-pulse">Local preference pulse</li>
+      <li id="marker-step-weights">Costs, weights and equity</li>
+      <li id="marker-step-results">Results and report</li>
+    </ol>
+
+    <!-- ================= STEP 1: SITE PROFILE (Layer 1) ================= -->
+    <section id="step-site" class="tool-step" tabindex="-1" aria-labelledby="h-step-site">
+      <h2 id="h-step-site">Step 1 — Site profile and hard constraints</h2>
+      <p>These answers drive the feasibility screen. Options that fail a mandatory condition are removed before any preference ranking, and every exclusion is reported with its reason.</p>
+
+      <fieldset>
+        <legend>Site details</legend>
+        <div class="field">
+          <label for="site-name">Site name</label>
+          <span class="hint">Used only to label the decision report.</span>
+          <input type="text" id="site-name" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="jurisdiction">Jurisdiction</label>
+          <select id="jurisdiction">
+            <option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option>
+            <option>SA</option><option>TAS</option><option>ACT</option><option>NT</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Clinical purpose of this planning run</legend>
+        <span class="hint">A clinical and operational eligibility layer determines which programs can address the local need. Tick each cohort that applies.</span>
+        <div class="checkbox-row">
+          <input type="checkbox" id="cohort-universal" checked>
+          <label for="cohort-universal">A universal school cohort (for example a full year level) is in scope — enables RAP and YAM packages.</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="cohort-anxiety">
+          <label for="cohort-anxiety">A cohort with persistent anxiety, no immediate safety concern and clinical suitability for low-intensity self-help has been identified — enables BRAVE packages. Self-help is never a substitute for urgent or specialist care.</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safeguarding, workforce and access</legend>
+        <div class="checkbox-row">
+          <input type="checkbox" id="safeguarding">
+          <label for="safeguarding">An approved safeguarding and referral pathway is in place, including same-day escalation for imminent risk. <strong>Required for any YAM package.</strong></label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="facilitator">
+          <label for="facilitator">A trained facilitator is available, or a funded training pathway is confirmed (needed for RAP delivery and school-staff YAM).</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="digital">
+          <label for="digital">Students can be assumed to have reliable private device and internet access at home.</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="parent-capacity">
+          <label for="parent-capacity">The site can host parent/carer group sessions of 2–3 hours (needed for RAP-P).</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="cap-parent">
+          <label for="cap-parent">Apply the equity cap on parent involvement: exclude packages that make participation conditional on a joint parent–student decision, because that requirement would exclude some young people at this site.</label>
+        </div>
+        <div class="field">
+          <label for="timetable-weeks">Timetable weeks the site can release for a program</label>
+          <span class="hint">RAP needs 11 weekly sessions; YAM needs about 3 weeks.</span>
+          <input type="number" id="timetable-weeks" min="0" max="40" value="11" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="staff-hours">Protected staff-hours available per cohort-week</label>
+          <input type="number" id="staff-hours" min="0" max="40" value="6" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="referral-days">Current non-urgent referral capacity: first contact within how many working days?</label>
+          <span class="hint">Urgent escalation remains same-day in every option and is never traded off.</span>
+          <input type="number" id="referral-days" min="1" max="30" value="10" inputmode="numeric">
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn" data-next>Continue to local pulse</button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: LOCAL PULSE (Layer 3) ================= -->
+    <section id="step-pulse" class="tool-step" tabindex="-1" aria-labelledby="h-step-pulse" hidden>
+      <h2 id="h-step-pulse">Step 2 — Local preference pulse (optional)</h2>
+      <p>If the site has run a brief local pulse (about 60–80 young people in the full protocol), enter the number of respondents and the share who chose each package in the pulse tasks. The tool blends local and national evidence with hierarchical shrinkage: <strong>weight = n ÷ (n + k)</strong>, so a small local sample shifts, but never replaces, the national estimate. Leave everything blank to use national estimates alone.</p>
+
+      <fieldset>
+        <legend>Youth pulse</legend>
+        <div class="field">
+          <label for="pulse-n">Number of young people in the local pulse</label>
+          <input type="number" id="pulse-n" min="0" max="500" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Share of pulse respondents choosing each package (per cent)</caption>
+            <thead>
+              <tr><th scope="col">Package</th><th scope="col">Local share (%)</th></tr>
+            </thead>
+            <tbody id="pulse-rows"></tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary" data-back>Back</button>
+        <button type="button" class="btn" data-next>Continue to costs and weights</button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3: COSTS AND WEIGHTS (Layer 4) ================= -->
+    <section id="step-weights" class="tool-step" tabindex="-1" aria-labelledby="h-step-weights" hidden>
+      <h2 id="h-step-weights">Step 3 — Audited costs, cost weight and equity weight</h2>
+      <p>Enter the audited annualised cost per 100 eligible students for each package, or keep the illustrative defaults. The final AUD values in the funded project come from program-owner quotations and wage-based micro-costing, not invented figures.</p>
+
+      <fieldset>
+        <legend>Audited cost per 100 eligible students (AUD)</legend>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Package</th><th scope="col">Cost per 100 (AUD)</th></tr></thead>
+            <tbody id="cost-rows"></tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Weights applied in the composite score</legend>
+        <span class="hint">The formula is always shown with the results: score = 0.45 × P(adolescent) + 0.25 × P(parent) + 0.30 × P(implementer) − cost weight × relative cost + equity weight × equity score.</span>
+        <div class="field">
+          <label for="cost-weight">Cost weight: <output id="cost-weight-value" for="cost-weight">0.15</output></label>
+          <input type="range" id="cost-weight" min="0" max="0.40" step="0.01" value="0.15">
+        </div>
+        <div class="field">
+          <label for="equity-weight">Equity weight (bounded by governance): <output id="equity-weight-value" for="equity-weight">0.15</output></label>
+          <span class="hint">The upper bound is fixed in the configuration and cannot be exceeded on this page. The equity score rewards accessible routes: no assumed private digital access, no compulsory parent participation, and privacy-protective information sharing.</span>
+          <input type="range" id="equity-weight" min="0" max="0.30" step="0.01" value="0.15">
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary" data-back>Back</button>
+        <button type="button" class="btn" id="run-tool">Run the decision tool</button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4: RESULTS ================= -->
+    <section id="step-results" class="tool-step" tabindex="-1" aria-labelledby="h-step-results" hidden>
+      <h2 id="h-step-results">Step 4 — Results and decision report</h2>
+      <p id="report-stamp" class="result-detail"></p>
+
+      <div id="shortlist-summary"></div>
+
+      <h3>Ranked feasible packages</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Predicted choice probabilities are shown with the national 95% range in brackets; bars show the point estimate against the shaded national range.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Package</th>
+              <th scope="col">Adolescent P(choose)</th>
+              <th scope="col">Parent P(choose)</th>
+              <th scope="col">Implementer P(adopt)</th>
+              <th scope="col">Predicted commencement within 8 weeks</th>
+              <th scope="col">Cost per 100</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody id="ranked-rows"></tbody>
+        </table>
+      </div>
+
+      <h3>Excluded options and reasons</h3>
+      <div id="excluded-list"></div>
+
+      <div class="page-alert page-alert--info">
+        <p>This report supports, and never replaces, the authorised local decision meeting. Before delivery, the central statistician and the site sign a time-stamped prediction file; predicted commencement is later compared with observed outcomes as part of the prospective validation.</p>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn--secondary" data-back>Back to weights</button>
+        <button type="button" class="btn" id="download-json">Download decision report (JSON)</button>
+        <button type="button" class="btn btn--secondary" id="print-report">Print or save as PDF</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Connected Futures Choices</strong> — a proposed MRFF Million Minds Mental Health Research Mission project (GO8415, Stream 2).</p>
+    <p>This is a research demonstration site, not an Australian Government website and not a clinical service. If you or someone you know needs support now, contact <a href="https://www.lifeline.org.au">Lifeline 13 11 14</a> or <a href="https://kidshelpline.com.au">Kids Helpline 1800 55 1800</a>. In an emergency call 000.</p>
+    <p><a href="methods.html#accessibility">Accessibility</a> · <a href="https://github.com/">Source code on GitHub</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/model.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

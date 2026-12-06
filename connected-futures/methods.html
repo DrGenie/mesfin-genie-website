@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methods and data — Preference-Informed Decision Tool</title>
+  <meta name="description" content="How the Preference-Informed Decision Tool calculates its rankings, how to replace the demonstration coefficients with registered national DCE estimates, and the accessibility statement.">
+  <link rel="stylesheet" href="assets/css/gov.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2300698f'/%3E%3Cpath d='M50 78V50M50 50L30 30M50 50l20-20' stroke='%23fff' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-crest" href="index.html">
+      <svg class="crest-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M50 80V50 M50 50 L30 28 M50 50 L70 28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>
+        <span class="site-title">Connected Futures Choices</span>
+        <span class="site-subtitle">Preference-Informed Decision Tool · MRFF Million Minds research project</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tool.html">Use the tool</a></li>
+      <li><a href="methods.html" aria-current="page">Methods and data</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="container">
+    <h1>Methods and data</h1>
+    <p class="lede">The tool is a version-controlled calculation engine, not a black-box recommender. This page documents each layer, the composite score, the uncertainty display, and how the demonstration coefficients are replaced by registered national estimates.</p>
+
+    <h2>Layer 1 — Feasibility screen</h2>
+    <p>The screen applies hard constraints entered in Step 1: clinical purpose, an approved safeguarding and referral pathway (mandatory for YAM), timetable weeks, protected staff-hours, trained facilitator availability, digital access, parent-program capacity, the bounded equity cap on compulsory parent involvement, and non-urgent referral capacity. A package failing any condition is excluded before ranking and reported with the exact reasons. Same-day response to imminent risk, mandatory reporting and minimum fidelity are mandatory conditions everywhere in the project — they never appear as trade-offs.</p>
+
+    <h2>Layer 2 — National preference prediction</h2>
+    <p>Each feasible package is scored for three stakeholder groups (adolescents, parents/carers, implementers) as the sum of attribute part-worths: an alternative-specific constant, session burden, offer route, privacy and information sharing, parent/carer involvement, named support contact, referral speed, and (for implementers) protected staff release. The probability of choosing the package against the current-support opt-out is the logistic transform of that utility. A 95% range is propagated from the coefficient standard errors in the configuration file and displayed with every estimate. In the funded project these part-worths come from the registered correlated mixed logit models of the national DCE; here they are illustrative.</p>
+
+    <h2>Layer 3 — Local pulse and hierarchical shrinkage</h2>
+    <p>Where a site has run a local preference pulse, the blended probability is <strong>w × local share + (1 − w) × national prediction</strong> with <strong>w = n ÷ (n + k)</strong>. The shrinkage constant k is fixed per stakeholder group in the configuration, so a pulse of 70 young people against k = 400 receives weight 0.15 — enough to shift a prediction toward strong local signals, never enough to replace the national evidence.</p>
+
+    <h2>Layer 4 — Cost, equity and the composite score</h2>
+    <p>The composite score is shown with every result and is never hidden:</p>
+    <div class="callout">
+      <p><strong>score = 0.45 × P(adolescent) + 0.25 × P(parent) + 0.30 × P(implementer) − cost weight × (cost ÷ highest feasible cost) + equity weight × equity score</strong></p>
+    </div>
+    <p>The equity weight is bounded in the configuration and cannot be exceeded in the interface. The equity score rewards packages that do not assume private digital access, do not make participation conditional on parent attendance, and keep information sharing under the young person's control. Equity flags are raised on any package that assumes digital access, requires long parent sessions, or routinely shares a participation summary — so a site sees the equity implications even of highly ranked options. This implements the project rule that a cheaper package cannot outrank an accessible package solely because a disadvantaged site has fewer resources.</p>
+
+    <h2>Predicted commencement and prospective validation</h2>
+    <p>Predicted commencement within eight weeks is mapped from the adolescent choice probability with a calibration function stored in the configuration. In this demonstration the map is a labelled placeholder. In the funded project the calibration is locked before Wave 1; each site's prediction is signed in a time-stamped file before delivery and compared with observed commencement, completion, adoption, fidelity, cost and maintenance. The primary target is mean absolute error no greater than 10 percentage points with no systematic underprediction in priority groups.</p>
+
+    <h2 id="config">Replacing the demonstration coefficients</h2>
+    <p>Everything the engine uses lives in one file: <code>data/config.json</code>. To move from demonstration to registered estimates:</p>
+    <ol>
+      <li>Export the part-worths and standard errors from the registered national models into the <code>coefficients</code> block, keeping the same attribute and level names (or extending them together with <code>assets/js/model.js</code>).</li>
+      <li>Replace <code>commencement_map</code> with the registered calibration.</li>
+      <li>Replace <code>default_cost_per_100</code> values with audited micro-costing outputs.</li>
+      <li>Update <code>meta.version</code> and <code>meta.coefficient_status</code>, and commit the change — the Git history is the version-control audit trail required by the protocol.</li>
+    </ol>
+    <p>Because the whole engine is client-side JavaScript with no server, every deployed version is fully inspectable: anyone can read exactly how a ranking was produced.</p>
+
+    <h2>Privacy</h2>
+    <p>The tool stores nothing and transmits nothing. All calculations run in the visitor's browser; inputs disappear when the page is closed unless the visitor downloads the decision report. No analytics, cookies or trackers are used.</p>
+
+    <h2 id="accessibility">Accessibility statement</h2>
+    <p>The site is built to meet WCAG 2.1 level AA: semantic landmarks and headings, a skip link, visible keyboard focus indicators, labelled form controls with hints, sufficient colour contrast, text alternatives for the probability bars, support for 200% zoom and reduced-motion preferences, and no time limits. If you find an accessibility barrier, please raise an issue on the project's GitHub repository so it can be fixed.</p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Connected Futures Choices</strong> — a proposed MRFF Million Minds Mental Health Research Mission project (GO8415, Stream 2).</p>
+    <p>This is a research demonstration site, not an Australian Government website and not a clinical service. If you or someone you know needs support now, contact <a href="https://www.lifeline.org.au">Lifeline 13 11 14</a> or <a href="https://kidshelpline.com.au">Kids Helpline 1800 55 1800</a>. In an emergency call 000.</p>
+    <p><a href="methods.html#accessibility">Accessibility</a> · <a href="https://github.com/">Source code on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
