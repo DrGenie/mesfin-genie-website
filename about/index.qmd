@@ -1,0 +1,81 @@
+---
+title: "About"
+description: "Mesfin Genie is a Senior Lecturer in Health Economics at Newcastle Business School, University of Newcastle."
+---
+
+```{=html}
+<img src="/assets/mesfin-genie-profile-square.webp" alt="Mesfin Genie" class="intro-portrait" width="300" height="300" loading="lazy" decoding="async">
+```
+
+I am a Senior Lecturer in Health Economics at Newcastle Business School, the
+University of Newcastle, Australia. My work is about preference measurement:
+what people are willing to trade, how reliably we can measure it, and what
+happens to the measurement when people do not read everything in front of
+them. That last question is why I use eye tracking.
+
+I also build things. Estimates in a working tool reach whoever has the
+decision; [seven of those tools](/tools/) are public.
+
+```{=html}
+<details class="more"><summary>Education and appointments</summary>
+```
+
+PhD in Economics, Ca' Foscari University of Venice. MSc in Health Economics and
+Management, University of Bologna. MSc in Economics, Addis Ababa University. BA
+in Economics, Jimma University.
+
+Postdoctoral fellow at Ca' Foscari; Research Fellow at the Health Economics
+Research Unit, University of Aberdeen; postdoctoral fellow at the Harrison
+School of Pharmacy, Auburn University; Health Measurement and Regulatory Science
+Fellow at Duke University School of Medicine. Lecturer at Newcastle from 2023,
+Senior Lecturer since 2026.
+
+```{=html}
+</details>
+```
+
+## Service
+
+```{=html}
+<details class="more"><summary>Editorial and review work</summary>
+```
+
+
+Guest Editor, *Health Policy and Technology*. Reviewer for the *Journal of Health
+Economics*, *Health Economics*, *Value in Health*, *Social Science & Medicine*, the
+*Journal of Choice Modelling*, *Theory and Decision*, and *BMJ Open*.
+
+I coordinate health economics and preference research activity at Newcastle and
+work with early-career researchers across the group.
+
+```{=html}
+</details>
+```
+
+## Elsewhere
+
+```{=html}
+<p class="note" id="scholar-line">Google Scholar: <span data-sch="citations">1047</span> citations, h-index <span data-sch="h_index">14</span>, i10-index <span data-sch="i10_index">18</span>.</p>
+```
+
+```{=html}
+<ul class="iconlinks">
+  <li><a class="iconlink" href="https://scholar.google.com/citations?user=v2SXM_kAAAAJ&amp;hl=en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4L14.5 6 8 9.6 1.5 6z"/><path d="M4 7.6v3.1c0 1 1.8 1.9 4 1.9s4-.9 4-1.9V7.6"/></svg><span>Google Scholar</span></a></li>
+  <li><a class="iconlink" href="https://orcid.org/0000-0002-1744-4666"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6 6v5M6 4.6v.1M9 11V7h1a2 2 0 0 1 0 4z"/></svg><span>ORCID</span></a></li>
+  <li><a class="iconlink" href="https://github.com/DrGenie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5c-2.6.8-2.6-1.5-3.6-1.8M10 14v-2.4c0-.7-.2-1.1-.5-1.4 1.8-.2 3.4-.9 3.4-3.9a3 3 0 0 0-.8-2.1 2.8 2.8 0 0 0-.1-2.1s-.7-.2-2.2.8a7.4 7.4 0 0 0-3.8 0C4.5 1.9 3.8 2.1 3.8 2.1a2.8 2.8 0 0 0-.1 2.1 3 3 0 0 0-.8 2.1c0 3 1.6 3.7 3.4 3.9-.3.3-.5.7-.5 1.4V14"/></svg><span>GitHub</span></a></li>
+  <li><a class="iconlink" href="https://www.researchgate.net/profile/Mesfin-Genie"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6 10.5V6h1.6a1.5 1.5 0 0 1 0 3H6M8.4 9l1.8 1.5"/></svg><span>ResearchGate</span></a></li>
+  <li><a class="iconlink" href="https://au.linkedin.com/in/mesfin-genie-ph-d-65634216"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5.2v.1M8 11V8.6a1.4 1.4 0 0 1 2.8 0V11"/></svg><span>LinkedIn</span></a></li>
+  <li><a class="iconlink" href="https://x.com/mesfin_genie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg><span>X</span></a></li>
+  <li><a class="iconlink" href="https://www.newcastle.edu.au/profile/mesfin-genie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13h12M3.5 13V7M12.5 13V7M6.2 13V7M9.8 13V7M8 2L14 5.5H2z"/></svg><span>University profile</span></a></li>
+</ul>
+```
+
+## Contact
+
+[mesfin.genie@newcastle.edu.au](mailto:mesfin.genie@newcastle.edu.au)
+
+Newcastle Business School, University of Newcastle, Newcastle NSW, Australia
+
+For collaboration, write with the question you want answered rather than the
+method you want to use; the method is usually the easier half. For supervision,
+please read [what to send](/supervision/) first.

@@ -1,0 +1,380 @@
+<script>
+/* Skip link for keyboard and screen-reader users. */
+(function () {
+  var main = document.querySelector("main"); if (!main) return;
+  main.id = main.id || "main-content";
+  var a = document.createElement("a"); a.className = "skip-link"; a.href = "#" + main.id; a.textContent = "Skip to content";
+  document.body.insertBefore(a, document.body.firstChild);
+})();
+
+/* ---------------------------------------------------------------------------
+   Choice task (homepage)
+
+   Three binary choices between a shorter wait at a cost and a longer wait at
+   no cost. The cost is bisected on the respondent's own answers, so the three
+   choices bracket the amount at which they switch. This is the elicitation
+   logic behind a double-bounded dichotomous choice question; a discrete
+   choice experiment does the same thing across many respondents and many
+   attributes, and estimates the switching point rather than bracketing it.
+
+   The wait difference is held at four weeks throughout, so every bound is a
+   willingness to pay for the same four weeks.
+--------------------------------------------------------------------------- */
+(function () {
+  var root = document.getElementById("choice-task");
+  if (!root) return;
+
+  var WEEKS = 4;           // 6 weeks minus 2 weeks
+  var SCALE_MAX = 300;     // right edge of the interval figure, in dollars
+
+  // Bid tree. Key is the answers given so far; value is the cost shown.
+  var BIDS = {
+    "":    80,
+    "A":   160,
+    "B":   40,
+    "AA":  240,
+    "AB":  120,
+    "BA":  60,
+    "BB":  20
+  };
+
+  // Interval implied by all three answers, in dollars. null = open ended.
+  var BOUNDS = {
+    "AAA": [240, null],
+    "AAB": [160, 240],
+    "ABA": [120, 160],
+    "ABB": [80, 120],
+    "BAA": [60, 80],
+    "BAB": [40, 60],
+    "BBA": [20, 40],
+    "BBB": [0, 20]
+  };
+
+  var ask     = document.getElementById("ct-ask");
+  var out     = document.getElementById("ct-out");
+  var bidCell = document.getElementById("ct-bid");
+  var counter = document.getElementById("ct-n");
+  var answer  = document.getElementById("ct-answer");
+  var band    = document.getElementById("ct-band");
+  var restart = document.getElementById("ct-restart");
+  var dots    = root.querySelectorAll(".ct-dot");
+
+  var path = "";
+
+  function money(n) {
+    return "$" + n.toFixed(0);
+  }
+
+  function rate(n) {
+    var v = n / WEEKS;
+    return v >= 10 ? "$" + v.toFixed(0) : "$" + v.toFixed(2).replace(/\.00$/, "");
+  }
+
+  function render() {
+    bidCell.textContent = money(BIDS[path]);
+    counter.textContent = String(path.length + 1);
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle("on", i < path.length);
+    }
+  }
+
+  function finish() {
+    var b = BOUNDS[path];
+    var lo = b[0];
+    var hi = b[1];
+
+    var sentence;
+    if (hi === null) {
+      sentence = "Your answers put your willingness to pay above " + money(lo) +
+        " to avoid four extra weeks of waiting, which is more than " + rate(lo) + " a week.";
+    } else if (lo === 0) {
+      sentence = "Your answers put your willingness to pay below " + money(hi) +
+        " to avoid four extra weeks of waiting, which is under " + rate(hi) + " a week.";
+    } else {
+      sentence = "Your answers put your willingness to pay between " + money(lo) +
+        " and " + money(hi) + " to avoid four extra weeks of waiting, which is " +
+        rate(lo) + " to " + rate(hi) + " a week.";
+    }
+    answer.textContent = sentence;
+
+    var right = hi === null ? SCALE_MAX : Math.min(hi, SCALE_MAX);
+    var left = Math.min(lo, SCALE_MAX);
+    band.style.left = (left / SCALE_MAX * 100) + "%";
+    band.style.width = Math.max((right - left) / SCALE_MAX * 100, 1.5) + "%";
+
+    ask.style.display = "none";
+    out.classList.add("show");
+    out.focus();
+  }
+
+  root.addEventListener("click", function (e) {
+    var btn = e.target.closest(".ct-pick");
+    if (btn) {
+      path += btn.getAttribute("data-pick");
+      if (path.length === 3) { finish(); } else { render(); }
+      return;
+    }
+    if (e.target === restart) {
+      path = "";
+      out.classList.remove("show");
+      ask.style.display = "";
+      render();
+      var first = root.querySelector(".ct-pick");
+      if (first) first.focus();
+    }
+  });
+
+  render();
+})();
+
+
+/* ---------------------------------------------------------------------------
+   Papers filter
+
+   Filters the static list already in the page, so the full list is present
+   for search engines and for anyone without JavaScript.
+--------------------------------------------------------------------------- */
+(function () {
+  var bar = document.getElementById("paper-filter");
+  if (!bar) return;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-topic]"));
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll("button"));
+
+  // The bar is hidden in CSS and revealed here, so a reader without
+  // JavaScript sees the complete list and no controls that do nothing.
+  bar.style.display = "flex";
+
+  var count = document.createElement("p");
+  count.className = "note";
+  count.id = "paper-count";
+  count.style.marginTop = "0.7rem";
+  bar.parentNode.insertBefore(count, bar.nextSibling);
+
+  var apply;
+  function _unused(topic) {
+    var shown = 0;
+    items.forEach(function (el) {
+      var match = topic === "all" || el.getAttribute("data-topic").indexOf(topic) !== -1;
+      el.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === topic));
+    });
+    count.textContent = shown + (shown === 1 ? " paper" : " papers") + " shown";
+  }
+
+  var search = document.getElementById("papers-search");
+  var topic = "all", term = "";
+
+  function run() {
+    var shown = 0;
+    items.forEach(function (el) {
+      var okTopic = topic === "all" || el.getAttribute("data-topic").indexOf(topic) !== -1;
+      var okTerm = term === "" || el.textContent.toLowerCase().indexOf(term) !== -1;
+      var vis = okTopic && okTerm;
+      el.style.display = vis ? "" : "none";
+      if (vis) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === topic));
+    });
+    var activeNow = topic !== "all" || term !== "";
+    count.textContent = activeNow ? shown + (shown === 1 ? " match" : " matches") : "";
+
+    // Collapsed years and sections: while searching or filtering, open the
+    // ones with matches and hide the empty ones; otherwise restore them.
+    var active = topic !== "all" || term !== "";
+    secs.forEach(function (d) {
+      var hits = Array.prototype.some.call(d.querySelectorAll("[data-topic]"), function (el) { return el.style.display !== "none"; });
+      d.style.display = active && !hits ? "none" : "";
+      d.open = active ? hits : d.getAttribute("data-was-open") === "1";
+    });
+    yrs.forEach(function (h) {
+      var ul = h.nextElementSibling;
+      var hits = ul && Array.prototype.some.call(ul.querySelectorAll("[data-topic]"), function (el) { return el.style.display !== "none"; });
+      h.style.display = active && !hits ? "none" : "";
+    });
+  }
+  var secs = Array.prototype.slice.call(document.querySelectorAll("details.sec"));
+  secs.forEach(function (d) { d.setAttribute("data-was-open", d.open ? "1" : "0"); });
+  var yrs = Array.prototype.slice.call(document.querySelectorAll("h3.yr"));
+  apply = function (t) { topic = t; run(); };
+
+  if (search) {
+    search.style.display = "block";
+    search.addEventListener("input", function () {
+      term = search.value.trim().toLowerCase();
+      run();
+    });
+  }
+
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) apply(b.getAttribute("data-filter"));
+  });
+
+  apply("all");
+})();
+
+/* ---------------------------------------------------------------------------
+   Share row
+
+   Any element with data-share gets a share row built into it. Links are
+   assembled from the live URL and the page title, so nothing is hard-coded per
+   page. The copy button uses the async clipboard API with a select-and-copy
+   fallback for older browsers and for pages served without a secure context.
+--------------------------------------------------------------------------- */
+(function () {
+  var host = document.querySelector("[data-share]");
+  if (!host) return;
+
+  var url = location.href.split("#")[0];
+  var title = (document.title || "").replace(/\s+–\s+Mesfin Genie$/, "");
+  var eu = encodeURIComponent(url);
+  var et = encodeURIComponent(title);
+
+  var ICON = {
+    linkedin: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5.2v.1M8 11V8.6a1.4 1.4 0 0 1 2.8 0V11"/></svg>',
+    x:        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+    bluesky:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 10.5A2.2 2.2 0 1 1 4.6 6 3.4 3.4 0 0 1 8 3.4 3.4 3.4 0 0 1 11.4 6a2.2 2.2 0 1 1 .4 4.5z"/></svg>',
+    mail:     '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M2.4 4.4L8 9l5.6-4.6"/></svg>',
+    link:     '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.8.8"/><path d="M9.4 6.6a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/></svg>'
+  };
+
+  ICON.instagram = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.4" cy="4.6" r="0.5" fill="currentColor"/></svg>';
+  ICON.download = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M5 7.2L8 10.2l3-3M3 12.5h10"/></svg>';
+
+  var targets = [
+    ["linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + eu],
+    ["x",        "X",        "https://x.com/intent/tweet?url=" + eu + "&text=" + et],
+    ["bluesky",  "Bluesky",  "https://bsky.app/intent/compose?text=" + et + "%20" + eu],
+    ["mail",     "Email",    "mailto:?subject=" + et + "&body=" + eu]
+  ];
+
+  var html = '<p class="share-label">Share this page</p><ul class="share-row">';
+  targets.forEach(function (t) {
+    html += '<li><a class="share-btn" href="' + t[2] + '" rel="noopener noreferrer" target="_blank">' +
+            ICON[t[0]] + '<span>' + t[1] + '</span></a></li>';
+  });
+  html += '<li><button type="button" class="share-btn" id="share-ig">' + ICON.instagram +
+          '<span>Instagram</span></button></li>';
+  html += '<li><button type="button" class="share-btn" id="share-copy">' + ICON.link +
+          '<span>Copy link</span></button></li></ul>';
+  html += '<img class="ig-preview" id="ig-preview" alt="Square card generated for this post">';
+  host.innerHTML = html;
+
+  /* ---- Instagram -------------------------------------------------------
+     Instagram has no web share URL. What works: hand the phone's native share
+     sheet the post's square card as an image file. On iOS and Android that
+     sheet lists Instagram, with "Add to your story" one tap away. On a desktop
+     there is no sheet, so the card downloads and instagram.com opens. The card
+     is the one drawn at build time for this post (assets/social/<slug>-sq.png),
+     which carries the category, title, hook and a subject illustration. */
+  var slug = location.pathname.replace(/\/$/, "").split("/").pop() || "card";
+  var cardUrl = "/assets/social/" + slug + "-sq.png";
+  var ig = document.getElementById("share-ig");
+
+  ig.addEventListener("click", function () {
+    var prev = document.getElementById("ig-preview");
+    prev.src = cardUrl; prev.classList.add("show");
+
+    function fallback() {
+      var a = document.createElement("a"); a.href = cardUrl; a.download = slug + "-instagram.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.open("https://www.instagram.com/", "_blank", "noopener");
+    }
+
+    if (!navigator.canShare) { fallback(); return; }
+    fetch(cardUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+      var file = new File([blob], slug + "-instagram.png", { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: title, text: title + " " + url });
+      }
+      fallback();
+    }).catch(fallback);
+  });
+
+  var copy = document.getElementById("share-copy");
+  copy.addEventListener("click", function () {
+    function done() {
+      var label = copy.querySelector("span");
+      var was = label.textContent;
+      label.textContent = "Copied";
+      copy.classList.add("is-copied");
+      setTimeout(function () {
+        label.textContent = was;
+        copy.classList.remove("is-copied");
+      }, 1800);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* nothing to do */ }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+
+
+/* Scholar metrics: the About page shows the numbers the weekly workflow
+   commits. It reads the repository's copy first, which is fresh the moment the
+   bot commits, then falls back to the copy deployed with the site. */
+(function () {
+  var els = document.querySelectorAll("[data-sch]");
+  if (!els.length || !window.fetch) return;
+  var srcs = [
+    "https://raw.githubusercontent.com/DrGenie/DrGenie.github.io/main/assets/scholar-metrics.json",
+    "/assets/scholar-metrics.json"
+  ];
+  function apply(m) {
+    Array.prototype.forEach.call(els, function (el) {
+      var k = el.getAttribute("data-sch"); if (m[k]) el.textContent = m[k];
+    });
+  }
+  function tryNext(i) {
+    if (i >= srcs.length) return;
+    fetch(srcs[i], { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(apply)
+      .catch(function () { tryNext(i + 1); });
+  }
+  tryNext(0);
+})();
+
+/* Post pages: reading time under the title, and three related pieces after the
+   share row, chosen from the same topic. Data comes from assets/posts.json. */
+(function () {
+  var main = document.querySelector("main"); var share = document.querySelector("[data-share]");
+  if (!main || !share || location.pathname.indexOf("/blog/posts/") === -1) return;
+  var words = main.textContent.trim().split(/\s+/).length;
+  var mins = Math.max(1, Math.ceil(words / 200));
+  var meta = document.querySelector(".quarto-title-meta") || document.querySelector("#title-block-header");
+  if (meta) { var rt = document.createElement("p"); rt.className = "rt"; rt.textContent = mins + " min read"; meta.appendChild(rt); }
+  var slug = location.pathname.replace(/\/$/, "").split("/").pop();
+  fetch("/assets/posts.json").then(function (r) { return r.json(); }).then(function (posts) {
+    var me = posts.filter(function (p) { return p.slug === slug; })[0]; if (!me) return;
+    var same = posts.filter(function (p) { return p.slug !== slug && p.topic === me.topic; });
+    var rest = posts.filter(function (p) { return p.slug !== slug && p.topic !== me.topic; });
+    var pick = same.concat(rest).slice(0, 3);
+    var h = '<h2>Keep reading</h2><ul class="plain-list">';
+    pick.forEach(function (p) {
+      h += '<li><a href="/blog/posts/' + p.slug + '/">' + p.title + '</a><span class="pl-meta">' + p.minutes + ' min read</span></li>';
+    });
+    var box = document.createElement("section"); box.className = "keep"; box.innerHTML = h + "</ul>";
+    share.parentNode.insertBefore(box, share.nextSibling);
+  }).catch(function () {});
+})();
+
+</script>
