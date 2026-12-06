@@ -14,7 +14,7 @@ happens to the measurement when people do not read everything in front of
 them. That last question is why I use eye tracking.
 
 I also build things. Estimates in a working tool reach whoever has the
-decision; [seven of those tools](/tools/) are public.
+decision; [five of those tools](/tools/) are public.
 
 ```{=html}
 <details class="more"><summary>Education and appointments</summary>

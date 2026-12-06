@@ -41,9 +41,6 @@ project:
     - eMANDEVA-DecisionAid-V18/**
     - farming-bca-tool-v18/**
     - STEPS-FETP-DecisionAid-V20/**
-    - taya/**
-    - connected-futures/**
-    - lonelyless/**
     #
     # cv/mesfin-genie-cv.pdf does not need a line here: Quarto copies local
     # files that a page links to.
