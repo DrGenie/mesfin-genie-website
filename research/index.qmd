@@ -1,0 +1,61 @@
+---
+title: "Research"
+description: "Measuring what patients and the public value in healthcare, how they process the information they are given, and what follows for policy."
+---
+
+Three strands that feed each other: measuring preferences, checking that the
+measurement means what we think, and putting the results in front of the
+people who decide.
+
+```{=html}
+<details class="strand"><summary><span class="strand-name">Preferences and behavioural economics</span><span class="strand-line">What people value in health, and where real choices depart from the standard model</span></summary>
+```
+
+Discrete choice experiments across organ transplantation, diabetes, prostate
+cancer, dementia, loneliness, telehealth, nursing jobs, medical devices and
+vaccination. The recurring interest is heterogeneity that is not noise,
+inconsistency that is not error, and equity concerns that a sum of individual
+values cannot represent.
+
+[More on this strand](/research/projects/health-preferences-dce/)
+
+```{=html}
+</details>
+<details class="strand"><summary><span class="strand-name">Attention and information processing</span><span class="strand-line">Whether people read what we put in front of them, measured with eye tracking</span></summary>
+```
+
+A choice model assumes people read every attribute. Eye tracking shows they
+often do not, and that what they skip is patterned. Attribute order alone moves
+estimates. This strand puts process evidence next to the coefficients.
+
+[More on this strand](/research/projects/eye-tracking-attribute-ordering/)
+
+```{=html}
+</details>
+<details class="strand"><summary><span class="strand-name">Measurement, outcomes and policy</span><span class="strand-line">Outcomes people care about, and evidence that reaches the decision</span></summary>
+```
+
+Economic evaluation, outcome measurement, and decision tools that carry the
+estimates rather than summarising them in a report. Seven of those tools are
+[public](/tools/).
+
+[More on this strand](/research/projects/decision-support-tools/)
+
+```{=html}
+</details>
+```
+
+## Projects
+
+```{=html}
+<ul class="plain-list">
+<li><a href="/research/projects/mandeval/">MandEval</a><span class="pl-meta">Effects of Australia's COVID-19 vaccine mandates, and which designs the public accepts</span></li>
+<li><a href="/research/projects/fetp-india/">FETP India</a><span class="pl-meta">Scaling field epidemiology training, with the World Bank</span></li>
+<li><a href="/research/projects/eye-tracking-attribute-ordering/">Attribute ordering and attention</a><span class="pl-meta">What moves when you reorder a choice task</span></li>
+<li><a href="/research/projects/health-preferences-dce/">Health preferences</a><span class="pl-meta">The choice experiment programme across clinical areas</span></li>
+</ul>
+```
+
+```{=html}
+<p class="linkrow"><a href="/research/impact/">Impact</a><a href="/research/data-and-code/">Data and code</a><a href="/grants/">Grants</a><a href="/conferences/">Conferences</a></p>
+```

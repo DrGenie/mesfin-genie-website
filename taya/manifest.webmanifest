@@ -1,0 +1,19 @@
+{
+  "name": "TAYA, finding anxiety support in Australia",
+  "short_name": "TAYA",
+  "description": "Helps Australians aged 12 to 15 and their families find anxiety support and know what to ask.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0B2A3F",
+  "lang": "en-AU",
+  "dir": "ltr",
+  "categories": ["health", "education"],
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

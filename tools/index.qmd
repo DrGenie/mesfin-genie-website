@@ -1,0 +1,125 @@
+---
+title: "Tools"
+description: "Decision tools built from discrete choice experiments and cost models: dementia support, vaccine mandates, loneliness, field epidemiology training, farm trials and youth mental health."
+---
+
+Each tool turns a study's estimates into something you can use: change the
+assumptions and see what happens. They run in your browser and nothing you
+enter is sent anywhere.
+
+## From published and completed studies
+
+```{=html}
+<ul class="tools">
+
+<li class="tool">
+  <p class="tool-name"><a href="/dementia-support-choices/">Dementia Support Choices</a></p>
+  <p class="tool-line">Which dementia support programmes people would actually use, and what makes the difference.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>See what people value in psychosocial support programmes; build a programme and get its predicted acceptability; compare programmes side by side; answer the survey's own choice questions and see how you compare; a plain-language section for families.</dd>
+      <dt>Built from</dt><dd>A discrete choice experiment with 264 Australian adults choosing support programmes for a relative living with dementia (mixed logit).</dd>
+      <dt>For</dt><dd>Service planners, providers, families and carers.</dd>
+    </dl>
+  </details>
+</li>
+
+<li class="tool">
+  <p class="tool-name"><a href="/eMANDEVA-DecisionAid-V18/">eMANDEVAL Future</a></p>
+  <p class="tool-line">How a vaccine mandate design changes public support, lives saved and cost.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Assemble a mandate (who it covers, exemptions, what happens if you decline) and compare designs on predicted public support, health benefit and cost, for Australia, France and Italy.</dd>
+      <dt>Built from</dt><dd>Choice experiments on mandate design in the MandEval programme, funded by the Medical Research Future Fund.</dd>
+      <dt>For</dt><dd>Public health policymakers and researchers.</dd>
+    </dl>
+  </details>
+</li>
+
+<li class="tool">
+  <p class="tool-name"><a href="/lonelyless/">LonelyLess Australia</a></p>
+  <p class="tool-line">Uptake, costs and benefits of programmes to reduce loneliness among older Australians.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Choose programme features and cost per session, by state; see predicted uptake, willingness to pay for each feature, and costs against monetised QALY benefits; save scenarios, compare them and export to PDF.</dd>
+      <dt>Built from</dt><dd>The choice experiment in <a href="https://doi.org/10.1016/j.healthpol.2026.105587">Feeling lonely?</a> (Health Policy, 2026).</dd>
+      <dt>For</dt><dd>Policymakers and community service providers.</dd>
+    </dl>
+  </details>
+</li>
+
+<li class="tool">
+  <p class="tool-name"><a href="/STEPS-FETP-DecisionAid-V20/">STEPS</a></p>
+  <p class="tool-line">Planning the scale-up of field epidemiology training in India under a budget.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Vary programme design and scale; see stakeholder endorsement, perceived value, cost per cohort and a national simulation; export scenarios.</dd>
+      <dt>Built from</dt><dd>A mixed logit model from a stakeholder choice experiment, cost templates and epidemiological multipliers, developed for a World Bank business case.</dd>
+      <dt>For</dt><dd>Policymakers and partners planning FETP scale-up.</dd>
+    </dl>
+  </details>
+</li>
+
+<li class="tool">
+  <p class="tool-name"><a href="/farming-bca-tool-v19/">SOIL CRC Benefit-Cost Analysis Tool</a></p>
+  <p class="tool-line">Whether a farm trial treatment, such as a soil amendment, pays for itself.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Upload a trial workbook (one row per replicate, with yields and costs per hectare) and get net present value, benefit-cost ratio, return on investment and sensitivity analysis against the control.</dd>
+      <dt>Built with</dt><dd>Soil CRC. Project lead and publisher: Dr Frank Wogbe Agbola. Version 2026.19.</dd>
+      <dt>For</dt><dd>Researchers and partners evaluating agricultural production trials.</dd>
+    </dl>
+  </details>
+</li>
+
+</ul>
+```
+
+## Research prototypes
+
+Built alongside grant proposals. They work, but some of the numbers inside are
+simulated or illustrative, and each one says so on its own pages.
+
+```{=html}
+<ul class="tools">
+
+<li class="tool">
+  <p class="tool-name"><a href="/taya/">TAYA</a></p>
+  <p class="tool-line">Helps 12 to 15 year olds with anxiety, and their families, work out where to go for support and what to ask.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Answer a few questions and get matched support options, with real services and phone numbers (checked August 2026) and a list of questions to take along.</dd>
+      <dt>Status</dt><dd>Research prototype. Match percentages and cost figures are simulated planning quantities.</dd>
+      <dt>For</dt><dd>Young people, parents and the adults around them.</dd>
+    </dl>
+  </details>
+</li>
+
+<li class="tool">
+  <p class="tool-name"><a href="/connected-futures/">Connected Futures Choices</a></p>
+  <p class="tool-line">Helps schools and youth services choose youth mental health supports that will actually be taken up.</p>
+  <details class="tool-more"><summary>Details</summary>
+    <dl>
+      <dt>What you can do</dt><dd>Describe your site, add local preferences, set weights, and get a ranked shortlist of RAP, YAM and BRAVE delivery options with the reasons and a downloadable audit report.</dd>
+      <dt>Status</dt><dd>Demonstration version. Its coefficients are illustrative placeholders, not national estimates.</dd>
+      <dt>For</dt><dd>Schools, youth services and their funders.</dd>
+    </dl>
+  </details>
+</li>
+
+</ul>
+```
+
+```{=html}
+<details class="more"><summary>Using and citing these tools</summary>
+```
+
+They are free to use, including in teaching and policy work. If a tool informs
+something you publish, cite the underlying study. The source code is on
+[GitHub](https://github.com/DrGenie). None of them is clinical advice or a
+substitute for local appraisal. To adapt one for another setting, email
+[mesfin.genie@newcastle.edu.au](mailto:mesfin.genie@newcastle.edu.au).
+
+```{=html}
+</details>
+```

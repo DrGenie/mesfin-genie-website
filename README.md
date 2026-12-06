@@ -1,48 +1,52 @@
-# Mesfin Genie Quarto Website
+# mesfingenie.com
 
-This is a Quarto academic personal website template prepared for Mesfin Genie.
+Quarto site. `quarto preview` to work on it, `quarto render` to build, push to
+`main` to deploy.
 
-## Local preview
+## Design
 
-1. Install Quarto: https://quarto.org/docs/get-started/
-2. Open this folder in RStudio, VS Code, or Terminal.
-3. Run:
+Inter throughout. Body scales 15.5px to 17px with the viewport, line height 1.6.
+Headings 2.05 / 1.32 / 1.04rem. Palette and spacing are the seven tokens at the
+top of `custom.scss`; change them and the whole site follows.
 
-```bash
-quarto preview
+To change the typeface: the Google Fonts link in `_includes/head.html` and
+`$font-family-sans-serif` in `custom.scss`. Nothing else names a family.
+
+## Structure
+
+```
+index.qmd              home: intro, choice task, three papers, three tools
+publications/          44 papers, searchable, filterable, authors collapse
+research/              three strands, five projects, impact, data and code
+tools/                 one page per tool, applications vendored at repo root
+blog/posts/            21 posts, each with its own social preview image
+about/ teaching/ supervision/ grants/ cv/ writing/ conferences/
+custom.scss            the entire visual design
+_includes/head.html    fonts, social metadata, Person JSON-LD
+_includes/scripts.html choice task, papers search and filter, share row
+assets/social/         generated preview images, 1200x630 and 1080x1080
+cv/mesfin-genie-cv.tex modern CV source, pdflatex, run twice
+data/*.yml             verified record behind the pages, not read at build time
 ```
 
-## Render site
+## Adding a post
 
-```bash
-quarto render
-```
+Create `blog/posts/<slug>/index.qmd` with `title`, `description`, `image`,
+`author`, `date`, `categories`, and end it with a share block:
 
-The rendered website will be created in `_site/`.
+    ```{=html}
+    <div class="share" data-share></div>
+    ```
 
-## Publish options
+Then regenerate its preview images by running the snippet in
+`scripts/make-social-images.py`.
 
-### Option A: GitHub Pages
+## Raw HTML in a .qmd
 
-1. Create a GitHub repository, e.g. `mesfin-genie-website`.
-2. Upload all files in this folder.
-3. In GitHub, go to Settings → Pages.
-4. Select GitHub Actions or deploy from the rendered `_site` branch/folder.
-5. Add a custom domain such as `mesfingenie.com`.
+Always fence it:
 
-### Option B: Netlify
+    ```{=html}
+    <ul class="rec-list">...</ul>
+    ```
 
-1. Create a Netlify account.
-2. Connect the GitHub repository.
-3. Build command: `quarto render`
-4. Publish directory: `_site`
-5. Add your custom domain in Netlify Domain settings.
-
-## Custom domain
-
-Buy a domain from Namecheap, GoDaddy, Google Domains/Squarespace Domains, Cloudflare Registrar, or another registrar. Then point DNS records to the host:
-
-- For GitHub Pages, use GitHub's recommended A records and CNAME.
-- For Netlify, use Netlify DNS or add the CNAME/A records Netlify provides.
-
-Replace `profile.jpg` with your official headshot. If no image is added, remove the `image: profile.jpg` line from `index.qmd`.
+Unfenced indented HTML is parsed as a code block and prints as visible markup.

@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAYA, find your way to anxiety support | Research prototype</title>
+<meta name="description" content="A research prototype that helps Australians aged 12 to 15 and their families work out where to go for anxiety support, and what to ask when they get there.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B2A3F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TAYA">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to the main content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#home" data-go="home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="3" fill="#00558B"></rect>
+        <path d="M8 27c4-1 5-6 9-6s5 5 9 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+        <circle cx="20" cy="13.5" r="4.4" fill="#fff"></circle>
+      </svg>
+      <span class="brand-text">
+        <strong>TAYA</strong>
+        <span>Finding anxiety support in Australia</span>
+      </span>
+    </a>
+    <div class="masthead-actions">
+      <button type="button" class="btn on-dark small" data-go="home">Home</button>
+      <button type="button" class="btn on-dark small" data-barriers>Something is hard</button>
+      <button type="button" class="btn on-dark small" data-exit title="Leaves this page straight away and does not leave it in your back button">Quick exit</button>
+      <button type="button" class="btn urgent small" data-help>Get help now</button>
+    </div>
+  </div>
+</header>
+
+<div class="update-bar" id="updateBar" hidden></div>
+<div class="study-bar" id="studyBar" hidden></div>
+
+<div class="prototype-strip">
+  <div class="wrap">
+    <details>
+      <summary><strong>Research prototype.</strong> Services and phone numbers are real. Match percentages are simulated. Not medical advice. <span class="freshness" data-freshness></span></summary>
+      <p style="margin:10px 0 0"><span class="freshness" data-freshness></span></p>
+      <p class="small" data-freshness-warn hidden style="margin:10px 0 0;font-weight:700"></p>
+      <p style="margin:10px 0 0">Every service name, phone number, age range and link was checked on 25 August 2026 against official
+      sources. The match percentages, preference-based acceptance and cost figures come from illustrative coefficients, because the national
+      study that will produce the real ones has not been conducted. Nothing here is a diagnosis, a screening test or a clinical
+      recommendation.</p>
+    </details>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============================ HOME ============================ -->
+<section class="view active" id="view-home">
+
+  <div id="myTaya" hidden class="wrap" style="padding-top:16px"></div>
+  <div id="entryNote" hidden class="wrap"></div>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect width="240" height="150" rx="6" fill="#EAF1F7"/>
+          <path d="M0 118c30-8 46-30 74-30s40 22 70 22 56-18 96-24v64H0z" fill="#D3E3EF"/>
+          <circle cx="66" cy="62" r="17" fill="#00558B"/>
+          <path d="M40 108a26 26 0 0 1 52 0z" fill="#00558B"/>
+          <circle cx="160" cy="56" r="13" fill="#0B6B4F"/>
+          <path d="M140 96a20 20 0 0 1 40 0z" fill="#0B6B4F"/>
+          <path d="M96 70h34" stroke="#0B2A3F" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+          <circle cx="196" cy="36" r="12" fill="none" stroke="#0B2A3F" stroke-width="3"/>
+          <path d="m199 30-2 7-7 2 2-7z" fill="#0B2A3F"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h1>Find anxiety support that fits you</h1>
+        <p class="hero-sub">Tell us what matters. See real options. Know what to do next.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn action-primary" data-go="youth">Find my options</button>
+          <button type="button" class="btn urgent" data-help>I need help now</button>
+        </div>
+        <p class="hero-meta">About three minutes &middot; no account &middot; ages 12 to 15</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="wrap">
+      <ol class="how-steps">
+        <li><span class="how-n">1</span><span class="how-i" data-icon="target"></span>
+          <strong>Tell us what matters</strong><span>Tap answers. Nothing to write.</span></li>
+        <li><span class="how-n">2</span><span class="how-i" data-icon="compass"></span>
+          <strong>See options that fit</strong><span>Real Australian services, sorted for you.</span></li>
+        <li><span class="how-n">3</span><span class="how-i" data-icon="footprint"></span>
+          <strong>Take the next step</strong><span>A plan, what to say, and what to do if it does not work.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="panel-section tint">
+    <div class="wrap">
+      <h2 class="doors-head">I am here as</h2>
+      <div class="doors">
+        <button type="button" class="door" data-go="youth">
+          <span class="door-i" data-icon="person"></span>
+          <h3>A young person</h3>
+          <p>Find support that fits you, and know what happens when you contact them.</p>
+          <span class="door-go">Start</span>
+        </button>
+        <button type="button" class="door" data-go="parent">
+          <span class="door-i" data-icon="people"></span>
+          <h3>A parent or carer</h3>
+          <p>Work out what would suit your young person, and where you agree.</p>
+          <span class="door-go">Start</span>
+        </button>
+        <button type="button" class="door" data-go="friend">
+          <span class="door-i" data-icon="heart"></span>
+          <h3>Helping a friend</h3>
+          <p>What to say, what not to promise, and when to tell an adult.</p>
+          <span class="door-go">Start</span>
+        </button>
+        <button type="button" class="door" data-go="planner">
+          <span class="door-i" data-icon="chart"></span>
+          <h3>A service planner</h3>
+          <p>Model how pathway design changes preference-based acceptance, workforce and cost.</p>
+          <span class="door-go">Open</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="wrap">
+      <div class="privacy-strip">
+        <span class="ps-i" data-icon="shield"></span>
+        <p><strong>No account. Your answers stay on your device.</strong>
+        They are not sent to a TAYA server, and you choose what to share, if anything.
+        <button type="button" class="btn ghost small" data-go="about">How this works</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ YOUNG PERSON ============================ -->
+<section class="view" id="view-youth">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Home</button>
+      <h1 class="visually-hidden">Find support that fits you</h1>
+      <div class="progress" id="progress-youth"></div>
+
+      <!-- STEP 1 -->
+      <div class="subview active" id="youthStep1">
+        <h2>Step 1. Where are you?</h2>
+        <p class="read">Your postcode does two things. It tells you your state's mental health phone line,
+        and it fills in the searches on the government service finders so you do not have to.
+        It is optional, and it does not leave this browser.</p>
+
+        <div id="readinessQuestion" style="margin-bottom:24px"></div>
+
+        <div class="callout good" id="waitingCallout" hidden style="margin-bottom:24px">
+          <h3>You said you are already waiting</h3>
+          <p>Then the most useful part of this tool is probably not the options list. Waiting is where most people
+          are left alone, and there is a lot you can do in that gap.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" data-go="waiting">Open the while you wait pathway</button>
+            <button type="button" class="btn secondary" data-barriers>The wait is too long</button>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:560px">
+          <div class="field postcode-field">
+            <label for="youthPostcode">Your postcode</label>
+            <span class="field-hint">Four numbers. For example 2300.</span>
+            <input type="text" id="youthPostcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="2300">
+          </div>
+          <div id="youthLocationResult" aria-live="polite"></div>
+        </div>
+
+        <details class="card" style="max-width:560px;margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">Where you live, and support from your community</summary>
+          <div id="remotenessQuestion" style="margin-top:16px"></div>
+          <div id="culturalOptions" style="margin-top:16px"></div>
+        </details>
+
+        <div class="btn-row" style="margin-top:20px">
+          <button type="button" class="btn secondary" data-rights>Can I do this without my parents?</button>
+          <button type="button" class="btn secondary" data-what-happens>What happens if I ring someone</button>
+          <button type="button" class="btn secondary" data-right-now>I need something right now</button>
+        </div>
+
+        <div id="youthNext1"></div>
+
+        <div class="callout" style="margin-top:20px;max-width:560px">
+          <h4>One thing before you start</h4>
+          <p style="margin-bottom:0">If you are not safe right now, or you are thinking about hurting yourself,
+          please stop and use the <strong>Get help now</strong> button. It is at the top of this page and at the bottom of your screen.
+          You do not have to finish this first.</p>
+        </div>
+
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn" data-ynext="2">Next, what matters to you</button>
+          <button type="button" class="btn secondary" data-ynext="2">Skip the postcode</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="subview" id="youthStep2">
+        <h2>Step 2. What matters to you?</h2>
+        <p class="read">These are not questions about how you feel. They are questions about what you want a service to be like.
+        There are no wrong answers, and you can skip any of them.</p>
+
+        <div id="youthNationalIntro"></div>
+        <div id="youthProfileLive" aria-live="polite"></div>
+        <div class="live-bar" id="youthLivePreview" hidden aria-live="polite"></div>
+
+        <div id="youthQuestions"></div>
+
+        <details class="card" style="margin-top:20px">
+          <summary style="cursor:pointer;font-weight:700">Want a closer match? Three more questions</summary>
+          <p class="small muted" style="margin-top:12px">Optional, and they do sharpen the match.</p>
+          <div id="youthExtraWrap"><div id="youthExtraQuestions"></div></div>
+        </details>
+
+        <div id="youthNext2"></div>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">What is most of it about?</summary>
+          <p class="small muted" style="margin-top:12px">Optional. It does not change your options or your match,
+          it just adds a few things worth knowing for that particular thing.</p>
+          <div id="contextQuestion"></div>
+        </details>
+
+
+      </div>
+
+      <div class="subview" id="youthTransition" hidden></div>
+
+      <!-- STEP 3 -->
+      <div class="subview" id="youthStep3">
+        <h2>Step 3. Your options</h2>
+        <div id="youthSummary"></div>
+        <div id="tensionPanel"></div>
+        <div id="adaptNotes"></div>
+        <div id="stageA" hidden></div>
+        <div id="movementPanel" hidden aria-live="polite"></div>
+        <div id="youthValues" hidden></div>
+
+        <h2 class="options-head">Where you can get it</h2>
+        <p class="read small muted" id="youthRouteSummary"></p>
+        <details class="callout" style="margin-bottom:20px">
+          <summary style="cursor:pointer;font-weight:700">How to read these cards</summary>
+          <p style="margin:12px 0 0">Each card says how many of your priorities it matches, and lists them one by one so you
+          can see exactly which. A tick means matched. A question mark means the service does not publish it, so ask them.</p>
+          <p style="margin:8px 0 0">The badges say how you can get in: contact available now, referral needed, self directed,
+          or check current availability. TAYA does not know today's waiting times and does not guess them.</p>
+        </details>
+
+        <div class="routes" id="youthRoutes"></div>
+
+        <div id="youthNext3"></div>
+
+        <div id="contextExtras"></div>
+
+        <div class="callout" style="margin-top:24px">
+          <h4>Not sure what any of these actually involve?</h4>
+          <p style="margin-bottom:12px">Choosing between a psychologist, a counsellor and a program is hard when nobody has
+          told you what any of them are like.</p>
+          <button type="button" class="btn secondary" data-therapy>What actually happens in therapy</button>
+        </div>
+
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="subview" id="youthStep4">
+        <div id="planReady"></div>
+        <div id="contactPanel"></div>
+        <div id="progressLoop"></div>
+
+        <details class="card" style="margin-top:24px">
+          <summary style="cursor:pointer;font-weight:700">See my full written plan</summary>
+          <div id="youthPlan" style="margin-top:16px"></div>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn secondary" id="youthPrint">Print it</button>
+            <button type="button" class="btn secondary" id="youthCopyPlan">Copy it as text</button>
+            <button type="button" class="btn secondary" id="youthSavePlan">Save it as a file</button>
+          </div>
+        </details>
+
+        <div class="card" style="margin-top:24px" id="youthCommit"></div>
+
+        <div class="card" style="margin-top:24px" id="outcomePanel"></div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>Waiting for it to start?</h3>
+          <p>Waits vary a lot by service and by area, so nobody can tell you a number in advance. What you can do is
+          keep it moving, and not sit through it with nothing.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" data-go="waiting">Open the while you wait pathway</button>
+            <button type="button" class="btn secondary" data-go="handover">Make a summary for a GP or counsellor</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px" id="shareBlock"></div>
+
+        <div id="youthFinish"></div>
+
+        <details class="card" style="margin-top:24px">
+          <summary style="cursor:pointer;font-weight:700">If phoning in English is not going to work</summary>
+          <div id="accessOptions" style="margin-top:16px"></div>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">Search the official directories near you</summary>
+          <p class="small muted" style="margin-top:12px">TAYA keeps no list of local clinics or waiting times, because it
+          would be out of date within days. It builds the search on the government's own finder instead, so what you see
+          is current. <span class="net-status on"></span></p>
+          <div id="youthLookup" style="margin-top:12px"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button type="button" class="btn ghost small" id="youthCopyLookup">Copy the searches as text</button>
+          </div>
+          <p class="small muted" style="margin-top:10px">School networks sometimes block these. If one will not open, copy the searches and type the address in yourself.</p>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">Keep this for later, or show a parent</summary>
+          <h3 class="visually-hidden">Keeping this for later</h3>
+          <p>By default nothing is kept, and closing this tab wipes it. If you want it to still be here next time,
+          you can save it to this browser.</p>
+          <div class="callout warn" style="margin-bottom:16px">
+            <p style="margin:0"><strong>Only do this if the device is yours.</strong> On a shared family laptop or a school
+            computer, somebody else could open this page and see your answers. If you are not sure, leave it off and print or
+            copy your plan instead.</p>
+          </div>
+          <label style="display:flex;gap:12px;align-items:flex-start;font-weight:400">
+            <input type="checkbox" id="youthSave" style="width:22px;height:22px;min-height:0;margin-top:2px">
+            <span><strong>Save my answers and plan on this device</strong><br>
+            <span class="small muted">Stays in this browser only. Never sent anywhere. You can delete it in one tap.</span></span>
+          </label>
+          <p id="youthSaveUnavailable" hidden class="small muted" style="margin-top:10px">This browser is blocking saving, which often happens in private browsing. Print or copy your plan instead.</p>
+          <div id="youthSaveState"></div>
+          <h3 style="margin-top:24px;font-size:1.05rem">Showing a parent or carer</h3>
+          <p>Your answers are private. If you want your parent or carer to see them on this device,
+          so you can compare and talk about it, you can turn that on here. It is off unless you turn it on,
+          and you can turn it off again any time.</p>
+          <label style="display:flex;gap:12px;align-items:flex-start;font-weight:400">
+            <input type="checkbox" id="youthShare" style="width:22px;height:22px;min-height:0;margin-top:2px">
+            <span><strong>Let my parent or carer see my answers on this device</strong><br>
+            <span class="small muted">This only affects the compare screen in the parent section. Nothing is sent anywhere.</span></span>
+          </label>
+        </details>
+
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn ghost" id="youthReset">Clear everything and start again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WORRIED ABOUT A FRIEND ============================ -->
+<section class="view" id="view-friend">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">Worried about a friend</h1>
+      <div id="friendTriage"></div>
+      <div id="friendNext"></div>
+      <details class="card" style="margin-top:24px">
+        <summary style="cursor:pointer;font-weight:700">What actually helps, step by step</summary>
+        <div id="friendBody" style="margin-top:16px"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHILE YOU WAIT ============================ -->
+<section class="view" id="view-waiting">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="youth">&larr; Back to my plan</button>
+      <h1 style="margin-top:12px">You are waiting. What now?</h1>
+      <p class="read">The gap between being referred and actually starting is where most people are left alone.
+      This is what to do in it.</p>
+      <div id="waitingBody"></div>
+      <div id="waitingNext"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CLINICIAN HANDOVER ============================ -->
+<section class="view" id="view-handover">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="youth">&larr; Back to my plan</button>
+      <h1 style="margin-top:12px">My support snapshot</h1>
+      <p class="read">A card you can hand to a GP, school counsellor or intake worker. It says what you want from a
+      service, what you have already tried and what you would like help with.</p>
+      <div id="snapshotBody"></div>
+      <div id="snapshotNext"></div>
+      <details class="card" style="margin-top:24px">
+        <summary style="cursor:pointer;font-weight:700">See it as plain text instead</summary>
+        <div id="handoverBody" style="margin-top:16px"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PARENT ============================ -->
+<section class="view" id="view-parent">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">For parents and carers</h1>
+      <div class="progress" id="progress-parent"></div>
+      <p class="read">Answer from your point of view. Australian research finds adolescents and their parents agree only
+      weakly about what care is needed, so TAYA keeps the two sets separate rather than blending them into one family view
+      that matches nobody.</p>
+
+      <div class="tabs" role="tablist" aria-label="Parent sections">
+        <button type="button" role="tab" data-ptab="questions" aria-selected="true">1 Your view</button>
+        <button type="button" role="tab" data-ptab="options" aria-selected="false">2 Options</button>
+        <button type="button" role="tab" data-ptab="compare" aria-selected="false">3 Compare</button>
+        <button type="button" role="tab" data-ptab="help" aria-selected="false">4 Next step</button>
+      </div>
+
+      <div class="subview active" id="parent-questions">
+        <div id="parentQuestions"></div>
+        <div id="parentPrediction" style="margin-top:24px"></div>
+        <div id="parentNext-questions"></div>
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn ghost" id="parentReset">Clear my answers</button>
+        </div>
+      </div>
+
+      <div class="subview" id="parent-options">
+        <p class="read">Sorted by how well each service matches what you said. This is about access and fit, not about
+        which service is clinically right for your child. Nobody can work that out from a website.</p>
+        <div class="routes" id="parentRoutes"></div>
+        <div id="parentNext-options"></div>
+      </div>
+
+      <div class="subview" id="parent-compare">
+        <div id="parentCompare"></div>
+        <div id="parentNext-compare"></div>
+      </div>
+
+      <div class="subview" id="parent-help">
+        <div class="read">
+          <h2>When it is not going smoothly</h2>
+          <p>These are the situations parents actually ring about. Open whichever one matches.</p>
+          <div id="parentHard"></div>
+        </div>
+
+        <div class="read stack" style="margin-top:32px">
+          <h2>Practical things that help</h2>
+
+          <div class="callout">
+            <h4>Ask for a longer GP appointment</h4>
+            <p style="margin-bottom:8px">A standard consultation is short. When you book, say it is about mental health and ask for a long appointment.</p>
+            <p style="margin-bottom:0"><strong>Which GP matters now.</strong> Since 1 November 2025, Medicare only pays towards a mental health
+            treatment plan and referral when it comes from a GP at the practice your family is registered with under MyMedicare,
+            or from your child's usual medical practitioner, meaning the doctor they normally see. A headspace GP can count as
+            that usual practitioner if that is who they see for this. Medicare support also requires a diagnosed mental health
+            condition and a valid referral, so a plan is not automatic. Ask the practice to confirm before you book.</p>
+          </div>
+
+          <div class="callout">
+            <h4>Let them have some of it privately</h4>
+            <p style="margin-bottom:0">Young people are more honest with a clinician when they know some of the conversation is theirs.
+            Anyone working with your child still has to act if they believe someone is unsafe. That part does not change.</p>
+          </div>
+
+          <div class="callout">
+            <h4>If a service says no, that is not the end</h4>
+            <p style="margin-bottom:0">Call Medicare Mental Health on <a href="tel:1800595212">1800 595 212</a> on a weekday.
+            Tell them what you have already tried. Finding the next option is what the service is for, and you do not need a referral.</p>
+          </div>
+
+          <div class="callout">
+            <h4>There is a program for you as well</h4>
+            <p style="margin-bottom:0">BRAVE Self-Help has a free parent version alongside the teenager version.
+            It is the same evidence based approach, aimed at what you can do at home.
+            <a href="https://brave4you.psy.uq.edu.au/" target="_blank" rel="noopener">Open BRAVE</a>.</p>
+          </div>
+
+          <div class="callout">
+            <h4>What your young person is allowed to do on their own</h4>
+            <p style="margin-bottom:12px">Worth knowing before you negotiate it. There is no single national age for
+            consent, a doctor decides case by case, and from around 14 many young people can agree to straightforward
+            treatment themselves. Your child can have their own Medicare card from 15.</p>
+            <button type="button" class="btn secondary" data-rights>See what the rules actually are</button>
+          </div>
+
+          <div class="callout urgent">
+            <h4>Where adults should ring</h4>
+            <p style="margin-bottom:8px"><strong>Medicare Mental Health</strong> is the line for you. Anyone in Australia can call it for
+            information, support and connection to services. Kids Helpline is a counselling service for people aged 5 to 25,
+            and their own guidance is that callers over 25 are pointed to adult services, so it is not the right number for
+            you to ring on your child's behalf.</p>
+            <a class="phone-link" href="tel:1800595212">1800 595 212</a>
+            <p class="small muted" style="margin:8px 0 0">Weekdays, business hours. If your child is in danger right now, that is 000.</p>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn secondary" id="parentPrint">Print this page</button>
+        </div>
+        <div id="parentNext-help"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PLANNER ============================ -->
+<section class="view" id="view-planner">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">Service planner</h1>
+      <p class="read"><strong>TAYA-STEPS translates population preferences into feasible pathway configurations</strong>,
+      showing how changes in access characteristics alter preference-based acceptance, adolescent and parent concordance,
+      workforce requirements and cost. Every figure below is a simulated planning quantity from illustrative coefficients,
+      not observed commencement and not a cost effectiveness result.</p>
+
+      <div class="tabs" role="tablist" aria-label="Planner sections">
+        <button type="button" role="tab" data-pltab="build" aria-selected="true">1 Configure</button>
+        <button type="button" role="tab" data-pltab="results" aria-selected="false">2 Results</button>
+        <button type="button" role="tab" data-pltab="optimise" aria-selected="false">3 Optimise</button>
+        <button type="button" role="tab" data-pltab="report" aria-selected="false">4 Decide</button>
+      </div>
+
+      <div class="subview active" id="planner-build">
+        <div class="callout">
+          <p style="margin:0"><strong>What this does.</strong> You describe how the access pathway would work.
+          TAYA estimates how acceptable that is to young people and to parents, how much practitioner time it needs,
+          and what it costs. Change one setting and you can see exactly what it bought you.</p>
+        </div>
+
+        <div class="grid two" style="margin-top:20px">
+          <div class="card">
+            <h3>1. How the pathway works</h3>
+            <p class="small muted">The same ten things the young person is asked about, so a configuration here is
+            directly comparable with what people said they wanted.</p>
+            <div id="plannerConfig"></div>
+          </div>
+          <div class="card">
+            <h3>2. Your local numbers</h3>
+            <p class="small muted">Four figures about your service. Every one has a sensible default, so you can
+            change none of them and still get a usable comparison.</p>
+            <div id="plannerInputs"></div>
+          </div>
+        </div>
+
+        <div class="card apply-card" style="margin-top:20px">
+          <div>
+            <h3 style="margin-bottom:4px">Ready?</h3>
+            <p class="small muted" style="margin:0">This updates the estimates and takes you to the results.</p>
+          </div>
+          <button type="button" class="btn action-primary" id="plApply">Apply and see results</button>
+        </div>
+      </div>
+
+        <div id="plannerNext-build"></div>
+
+      <div class="subview" id="planner-results">
+        <div id="plannerHeadline"></div>
+
+        <details class="card" open style="margin-top:20px">
+          <summary style="cursor:pointer;font-weight:700">Acceptance, in detail</summary>
+          <div class="stat-grid" id="plannerStats" style="margin-top:16px"></div>
+          <div id="plannerSeparate" style="margin-top:20px"></div>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">Value for money</summary>
+          <div id="plannerValue" style="margin-top:16px"></div>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">What changed the result</summary>
+          <div id="plannerLive" style="margin-top:16px"></div>
+          <div id="plannerDrivers" style="margin-top:20px"></div>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">How certain is any of this?</summary>
+          <p class="small muted" style="margin-top:12px">The estimates come from a model. This carries the
+          uncertainty in the model through to the numbers above, instead of showing a single figure as if it were a fact.</p>
+          <button type="button" class="btn" id="plUncertainty">Run the simulation</button>
+          <div id="plannerUncertainty" style="margin-top:16px"></div>
+        </details>
+
+        <details class="card" style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">Which attribute is doing the work</summary>
+          <p class="small muted" style="margin-top:12px">How much each setting you chose contributes, for young
+          people and for parents separately.</p>
+          <div id="plannerBars" style="margin-top:12px"></div>
+          <div id="plannerWorking" style="margin-top:20px"></div>
+        </details>
+
+        <div class="btn-row" style="margin-top:20px">
+          <button type="button" class="btn secondary" id="plSave">Save this scenario</button>
+        </div>
+
+        <div id="plannerNext-results"></div>
+      </div>
+
+      <div class="subview" id="planner-optimise">
+        <div class="card">
+          <h3>Which pathways are worth considering at all?</h3>
+          <p>TAYA works out every possible combination of your ten settings and plots each one by what it costs and how
+          acceptable it is. Some are simply worse than another option on both counts, which means there is never a reason
+          to pick them. The rest form a curve: to move up it, you have to spend more.</p>
+          <p class="small muted">Commissioners call this an efficiency frontier. It answers "what am I actually
+          choosing between", before you argue about which point on the curve to buy.</p>
+          <button type="button" class="btn action-primary" id="plFrontier">Show me the curve</button>
+          <div id="plannerFrontier" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>What can I actually staff?</h3>
+          <p>The curve above ignores whether you have the people. Put in the practitioner hours you really have and this
+          returns the three best pathways that fit inside them.</p>
+          <div class="field" style="max-width:280px">
+            <label for="plCapHours">Loaded practitioner hours available</label>
+            <input type="number" id="plCapHours" value="1500" min="1" step="100">
+          </div>
+          <button type="button" class="btn" id="plCapacity">Find feasible pathways</button>
+          <div id="plannerCapacity" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>What can I afford as well?</h3>
+          <p>The same search with two limits at once, hours and money. It returns the single most acceptable pathway
+          that stays inside both, which is usually the number a business case actually needs.</p>
+          <div class="field-row two">
+            <div class="field">
+              <label for="plMaxHours">Most loaded staff hours available</label>
+              <input type="number" id="plMaxHours" value="500" min="1" step="50">
+            </div>
+            <div class="field">
+              <label for="plMaxBudget">Most you can spend, Australian dollars</label>
+              <input type="number" id="plMaxBudget" value="50000" min="1" step="1000">
+            </div>
+          </div>
+          <button type="button" class="btn" id="plRun">Run the search</button>
+        </div>
+        <div id="plannerOptimiser" style="margin-top:20px"></div>
+      </div>
+
+        <div id="plannerNext-optimise"></div>
+
+      <div class="subview" id="planner-report">
+        <div class="callout">
+          <p style="margin:0"><strong>What this tab is for.</strong> Everything you have tried, side by side, so you can
+          pick one and write it up. Save a scenario on the results tab and it appears here.</p>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h3>Compare what you have tried</h3>
+          <div id="plannerCompare"></div>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn ghost" id="plClear">Clear saved scenarios</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>Equity</h3>
+          <div id="plannerEquityMain"></div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>Ask about this scenario</h3>
+          <div id="assistantPanel"></div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>Scenario report</h3>
+          <pre id="plannerReport" style="white-space:pre-wrap;font-family:var(--mono);font-size:.85rem;background:var(--paper);padding:16px;overflow-x:auto"></pre>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn" id="plCsv">Download as CSV</button>
+            <button type="button" class="btn secondary" id="plTxt">Download as text</button>
+            <button type="button" class="btn secondary" id="plPrint">Print</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EVIDENCE ============================ -->
+<section class="view" id="view-evidence">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">Evidence and methods</h1>
+
+      <div class="read stack">
+        <p>Australian research keeps finding the same thing. Young people wait a long time, they know the wait is
+        too long, and many receive little or no support from health providers while they are waiting.</p>
+
+        <h2>What is real and what is simulated</h2>
+        <div class="callout good">
+          <h4>Real, and checked on 25 August 2026</h4>
+          <p style="margin-bottom:0">Every service name, phone number, age range and website link. Every published statistic and reference.
+          The state and territory mental health line numbers.</p>
+        </div>
+        <div class="callout warn">
+          <h4>Simulated, and clearly labelled everywhere it appears</h4>
+          <p style="margin-bottom:0">Every match percentage, preference-based acceptance figure, expected chooser count, staff hour estimate and cost.
+          These come from illustrative coefficients written to demonstrate the tool. The national study that will produce
+          the real coefficients has not been conducted.</p>
+        </div>
+
+        <h2>How the matching works</h2>
+        <p>TAYA compares what a person said they want against what a service documents about how it can be accessed.
+        Three rules keep that honest.</p>
+        <ol>
+          <li><strong>Unknown means unknown.</strong> If a service does not publish something, it is left out of the score
+          rather than guessed, and the interface tells the person to ask about it.</li>
+          <li><strong>An answered question carries three times the weight of an untouched one.</strong> A default the person
+          never looked at cannot quietly drive the ranking.</li>
+          <li><strong>Youth and parent scores are never averaged.</strong> They are calculated and displayed separately.
+          Where a single planning figure is unavoidable the more cautious of the two is used, and that is labelled as a
+          planning rule rather than presented as the family's answer. On the family-facing side the disagreement is shown
+          as a choice, with options that lean each way, because there is no empirical basis for deciding whose preference
+          should count for more.</li>
+        </ol>
+        <p>The matching covers access and navigation only. It says nothing about diagnosis, clinical suitability,
+        treatment effectiveness, service quality or availability today.</p>
+
+        <h2>Where a personal profile comes from</h2>
+        <p>This is the part that makes the national study necessary rather than decorative, and it is the core of what
+        TAYA contributes.</p>
+        <p>A single tap per question is thin evidence. It gives the direction of a preference and almost nothing else:
+        not how strongly it is held, not how it trades against the others, and nothing at all about the questions
+        somebody skipped. The national discrete choice experiment supplies all three.</p>
+        <p>So a profile is built in three steps, and the interface shows all three:</p>
+        <ol>
+          <li><strong>The national estimates.</strong> What young Australians as a group prefer, and how strongly, from
+          the discrete choice experiment. This is the starting point for somebody the tool knows nothing about, which is
+          a far more defensible default than one chosen by a developer.</li>
+          <li><strong>The person's own answers.</strong> Each answer replaces the population value for that attribute.
+          The interface says so at the question itself: it shows what most young Australians picked, then tells the
+          person whether they agree with the majority or differ from it, and what differing means in practice.</li>
+          <li><strong>The combined profile.</strong> Answered attributes are driven by the person, at a weight of 0.85,
+          with a small share of the population weight retained so that one tap is not treated as a complete measurement.
+          Attributes left unanswered fall back to the population preference and are labelled as coming from the study,
+          never presented as something the person chose.</li>
+        </ol>
+        <p>Confidence in the resulting profile is reported as answered out of total and capped well below certainty.
+        Where somebody's answer differs from the population on an attribute they rated highly, the tool names it, because
+        that is useful navigation information: an unusual preference is legitimate but fewer services are built around
+        it, so it may take an extra call.</p>
+        <div class="callout warn">
+          <p style="margin:0"><strong>What this is not, yet.</strong> The combination is a transparent shrinkage weight,
+          not a posterior. The population values are illustrative placeholders. When the national study reports, those
+          values are replaced by estimated class probabilities or individual-level draws from a mixed logit and the
+          arithmetic changes. The interface does not, because it already reads its structure from the data.</p>
+        </div>
+
+        <h2>Funding and conflicts of interest</h2>
+        <div class="callout warn">
+          <p style="margin:0">To be stated before release. The decision aid standards require the funding source to be
+          declared and any conflict of interest disclosed, including whether a funder has an interest in which service a
+          person chooses. TAYA lists government and non government services and takes no payment from any of them, which
+          should be stated explicitly here once the funding arrangements are final.</p>
+        </div>
+
+        <h2>Why there are no outcome probabilities</h2>
+        <p>The decision aid standards ask tools to present the chance of outcomes. TAYA deliberately does not, because it
+        is a navigation aid rather than a treatment decision aid. It helps somebody choose <em>how to get in the door</em>,
+        not which treatment to have, and there is no evidence base for telling a young person their chance of recovery
+        through one service rather than another. Inventing one would be worse than omitting it. This is a documented
+        departure, not an oversight.</p>
+
+        <h2>Currency and updating</h2>
+        <p>Service details are reviewed at least every six months and the date of the last check is displayed on every
+        page. It changes only when somebody verifies the details again.</p>
+
+        <h2>How it is being evaluated</h2>
+        <p>The public tool collects nothing. Evaluation happens in a separate study mode reached only through a study
+        specific link, announced with a banner and gated behind explicit agreement on the day. Participants can decline
+        and still use every part of the tool, and can stop and delete at any point.</p>
+
+        <h2>Documentation published with the source</h2>
+        <p>Methods and the personalisation engine, the standards mapping, the evaluation protocol and data dictionary,
+        the source for every contact detail, maintenance and deployment procedures, and the full test suite are published
+        alongside the source code.</p>
+
+        <div class="callout warn">
+          <h4>Outstanding before participant testing</h4>
+          <p style="margin-bottom:0">Funding source, conflict of interest declaration, named development group, clinical
+          sign off, consumer and young person involvement, and the ethics approval number. These are qualifying and
+          certifying criteria under the decision aid standards and are not yet complete.</p>
+        </div>
+
+        <h2>A note on the attribute set</h2>
+        <div class="callout">
+          <p style="margin-bottom:0">This build adds a fifth level, <strong>chat or messaging</strong>, to the question about how the first contact happens.
+          The earlier attribute set offered phone, video, in person and a choice of the last two, with no text based option.
+          Text is how a large share of 12 to 15 year olds start a difficult conversation, and its absence looked like a gap
+          that would show up in attribute development. Study 1 should test whether the level survives cognitive testing.</p>
+        </div>
+
+        <div class="callout"><p style="margin:0">Who made this, how it was funded, what conflicts of interest apply,
+        and how it is being evaluated against the International Patient Decision Aid Standards are set out in
+        <button type="button" class="btn ghost small" data-go="development">How this was made and tested</button>.</p></div>
+
+        <h2>What the underlying research programme can and cannot establish</h2>
+        <p><strong>Can:</strong> whether families can complete and understand the tool, whether service options can be generated from
+        available information, whether the outputs are acceptable and useful, and whether real pathways can be mapped to the attributes.</p>
+        <p><strong>Cannot:</strong> whether the tool causes better clinical outcomes, whether preference alignment improves recovery,
+        or whether any service works. Those belong to a later controlled study.</p>
+      </div>
+
+      <h2 style="margin-top:40px">Published figures used in this tool</h2>
+      <div class="grid three" id="evidenceStats"></div>
+
+      <h2 style="margin-top:40px">References</h2>
+      <div class="field" style="max-width:420px">
+        <label for="refSearch">Search the references</label>
+        <input type="text" id="refSearch" placeholder="For example: anxiety, preferences, waiting">
+      </div>
+      <div id="referenceList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DEVELOPMENT AND EVALUATION ============================ -->
+<section class="view" id="view-development">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Home</button>
+      <h1 style="margin-top:12px">About TAYA</h1>
+
+      <div class="read stack">
+        <h2>What it does</h2>
+        <p>TAYA does not decide which treatment somebody needs. It works out what kind of early support a young person is
+        most likely to find acceptable, finds real Australian services that come closest, shows where a compromise may be
+        needed, and helps them take the next step.</p>
+
+        <h2>Who made it</h2>
+        <p>Developed within a programme of health economics research on how young people and their families choose between
+        mental health services, led from the University of Newcastle, New South Wales.</p>
+
+        <h2>Where the information comes from</h2>
+        <p>Every service name, phone number, age range and eligibility detail is checked against the service's own
+        published information or an Australian Government source. The date of the last check is shown at the top of every
+        page, and it changes only when somebody actually checks.</p>
+        <p>The match percentages and the planning figures come from illustrative values, because the national study that
+        will produce real ones has not been conducted. Every screen that shows one says so.</p>
+
+        <h2>Reading level and accessibility</h2>
+        <p>The questions sit at about a grade six reading level and the guidance at about grade four, checked
+        automatically. Built to WCAG 2.2 level AA: full keyboard use, visible focus, text that reflows to a narrow phone,
+        large tap targets, and colour never used as the only signal.</p>
+
+        <h2>Your privacy</h2>
+        <p>No account, no analytics, no behavioural tracking, and your answers are not sent to a TAYA server. You choose
+        what to share, and the sensitive items are off unless you turn them on.
+        <button type="button" class="btn ghost small" data-go="about">More on privacy</button></p>
+
+        <h2>What it is not</h2>
+        <ul>
+          <li>Not a diagnosis, a screening test or a severity score</li>
+          <li>Not a clinical recommendation</li>
+          <li>Not a live availability system, and it does not guess waiting times</li>
+          <li>Not a crisis service, although crisis contacts are one tap from every screen</li>
+        </ul>
+
+        <div class="callout" style="margin-top:28px">
+          <h4>For researchers, clinicians and developers</h4>
+          <p style="margin-bottom:0">The methods, the standards mapping, the evaluation protocol, the source for every
+          contact detail and the test suite are published with the source code rather than here, so this page stays
+          useful to the people the tool is actually for.
+          <button type="button" class="btn ghost small" data-go="evidence">Evidence and methods</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ POSTER ============================ -->
+<section class="view" id="view-poster">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">Poster and QR code</h1>
+      <p class="read">For school wellbeing staff, GPs, youth workers and anyone else handing this out. Print it, pin it up.
+      The QR code is generated on this page and works without an internet connection at print time.</p>
+      <div class="btn-row" style="margin-bottom:24px">
+        <button type="button" class="btn" id="posterPrint">Print the poster</button>
+      </div>
+      <div id="posterBlock"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="view" id="view-about">
+  <div class="panel-section">
+    <div class="wrap">
+      <button type="button" class="btn ghost small" data-go="home">&larr; Back to the start</button>
+      <h1 style="margin-top:12px">About TAYA and your privacy</h1>
+      <div class="read stack">
+        <h2>Your privacy, in plain terms</h2>
+        <ul>
+          <li>Nothing you tap or type is sent to any server. There is no account and no login.</li>
+          <li>Your answers live in this browser tab and disappear when you close it.</li>
+          <li>There is one exception, and it is yours to switch on: at the end you can choose to save your answers and plan
+          to this browser so they are there next time. It is off unless you turn it on, it never leaves the device, and
+          there is a one tap delete. Do not turn it on if other people use the device.</li>
+          <li>Your postcode is processed on your device and is not sent to TAYA. If you choose to open an external
+          service search, information included in that search, such as your postcode, may be passed to that website.
+          Their privacy policy then applies from that point.</li>
+          <li>TAYA does not use analytics or behavioural tracking and does not send your answers to a TAYA server.
+          Like any website, the hosting provider may keep ordinary server access logs, which are outside TAYA's control.</li>
+          <li>If you open a link to a service, you are on their website and their privacy policy applies from that point.</li>
+        </ul>
+
+        <h2>Who this is for</h2>
+        <p>TAYA was designed around young Australians aged 12 to 15 who are dealing with anxiety, and the parents,
+        carers and services around them. It is a research prototype attached to a programme of work on how young
+        people and their families actually choose between mental health services.</p>
+
+        <h2>What it is not</h2>
+        <ul>
+          <li>Not a diagnosis, a screening test or a severity score.</li>
+          <li>Not a clinical recommendation. A high match percentage means a service fits your stated preferences, nothing more.</li>
+          <li>Not a live availability system. It does not know who has appointments today.</li>
+          <li>Not a crisis service. If you need help now, use the Get help now button, or call 000.</li>
+        </ul>
+
+        <h2>Accessibility</h2>
+        <p>Built to WCAG 2.2 level AA. Full keyboard operation, visible focus, text that reflows to 320 pixels wide,
+        tap targets of at least 44 by 44 pixels, colour never used as the only way to convey meaning, and reduced motion respected.
+        If something does not work for you, that is a bug worth reporting.</p>
+
+        <h2>Reusing this</h2>
+        <p>The service directory in <code>js/data.services.js</code> is a plain readable file. Anyone maintaining a local
+        deployment can update it without touching the rest of the code. Re-run the test suite afterwards, because it
+        checks phone number formats, link safety and level vocabulary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>If you need help now</h4>
+        <p>Emergency: <a href="tel:000">000</a><br>
+        Kids Helpline, 24 hours, ages 5 to 25: <a href="tel:1800551800">1800 55 1800</a><br>
+        Lifeline, 24 hours: <a href="tel:131114">13 11 14</a><br>
+        13YARN, 24 hours: <a href="tel:139276">13 92 76</a></p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <p><button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="youth">Young person</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="parent">Parent or carer</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="friend">Worried about a friend</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="waiting">While you wait</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="handover">Summary for a clinician</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="planner">Service planner</button></p>
+      </div>
+      <div>
+        <h4>About</h4>
+        <p><button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="evidence">Evidence and methods</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="development">How this was made and tested</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="poster">Poster and QR code</button><br>
+        <button type="button" class="btn ghost small" style="color:#A9CFE7;padding:0" data-go="about">Privacy and accessibility</button></p>
+        <div id="plannerNext-report"></div>
+      </div>
+    </div>
+    <p class="foot-note">
+      TAYA is a research prototype. Match percentages and cost figures are simulated planning quantities, not study findings,
+      not observed commencement and not medical advice. Service details were checked on 25 August 2026 and can change, so always
+      confirm with the service itself. <span id="buildStamp"></span>
+    </p>
+  </div>
+</footer>
+
+<div class="helpbar">
+  <button type="button" class="btn small" data-help>Get help now</button>
+  <button type="button" class="btn small ghost-light" data-exit aria-label="Quick exit, leaves this page immediately">Quick exit</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Title</h2>
+      <button type="button" class="btn secondary small" id="modalClose">Close</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- Print-only surfaces. These sit at body level because a print rule cannot
+     un-hide an element whose ancestor is display:none. -->
+<div id="printSurface" aria-hidden="true"></div>
+
+<!-- Plain-markup crisis contacts. Shown only if the modal machinery itself has
+     failed, so there is always a way to reach help even with broken scripts. -->
+<div id="crisisFallback" hidden class="crisis-fallback">
+  <div class="wrap">
+    <h2>If you need help right now</h2>
+    <ul>
+      <li>If someone is in danger: <a href="tel:000">000</a></li>
+      <li>Kids Helpline, any hour, ages 5 to 25: <a href="tel:1800551800">1800 55 1800</a></li>
+      <li>Lifeline, any hour: <a href="tel:131114">13 11 14</a></li>
+      <li>13YARN, any hour: <a href="tel:139276">13 92 76</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="action-bar" id="actionBar" hidden></div>
+
+<div class="clinician-bar" id="clinicianBar" hidden>
+  <div class="wrap">
+    <p>Clinician view. Navigation is hidden so the phone can be handed over.</p>
+    <button type="button" class="btn secondary small" id="clinicianExit">Exit clinician view</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.services.js"></script>
+<script src="js/data.model.js"></script>
+<script src="js/data.guides.js"></script>
+<script src="js/data.context.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/match.js"></script>
+<script src="js/lookup.js"></script>
+<script src="js/youth.js"></script>
+<script src="js/parent.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/measures.js"></script>
+<script src="js/study.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/prior.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/fit.js"></script>
+<script src="js/adapt.js"></script>
+<script src="js/dynamic.js"></script>
+<script src="js/waiting.js"></script>
+<script src="js/friend.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/reach.js"></script>
+<script src="js/share.js"></script>
+<script src="js/snapshot.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/home.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
